@@ -59,6 +59,9 @@ python -W error::RuntimeWarning scripts\run_dr4_update.py --frozen-root C:\path\
 Initialize the frozen checkout's upstream submodule first. The runner refuses
 existing output directories. Full results use `runs/dr4_m31_only_n10000`;
 the original forecast note, 90.1% reference, and importance-map support stay fixed.
+The [first DR4 M31-only update report](docs/dr4-m31-only-update.md) presents all
+three completed experiments alongside the original reference, with explicit
+sampling and retrospective-convention limitations.
 
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 

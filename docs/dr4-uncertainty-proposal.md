@@ -11,6 +11,8 @@ The [execution record](https://github.com/PSadasivam/andromeda-research/issues/1
 was posted before execution. Solar-track validation and the three-clock figure
 remain a separate research track. The proposal below is retained to document
 what was approved; its conditional wording describes the pre-approval boundary.
+The [execution report](dr4-m31-only-update.md) records all three completed
+experiments without changing the original forecast note.
 
 ## Source and chronology
 

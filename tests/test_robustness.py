@@ -8,7 +8,7 @@ import pytest
 from andromeda.configs import CONFIGS
 from andromeda.initial_conditions import build_initial_conditions
 from andromeda.integrator import dynamical_friction, integrate, nfw_halo_properties
-from andromeda.robustness import compare, numerical_gate, paired_continuous, paired_fraction
+from andromeda.robustness import compare, numerical_gate, paired_continuous, paired_fraction, paired_interaction
 
 
 @pytest.mark.parametrize("separation", [25.0, 100.0])
@@ -98,3 +98,47 @@ def test_numerical_screen_enforces_time_tail_tolerance(time_p95, expected):
         },
     }
     assert numerical_gate(comparison)["passed"] is expected
+
+
+def test_interaction_retains_pairing_and_contrast_direction():
+    rs = np.array([True, False, True, False])
+    rn = np.array([False, True, True, False])
+    vs = np.array([False, True, False, False])
+    vn = np.array([True, False, True, False])
+    result = paired_interaction(rs, rn, vs, vn)
+    assert result["contrast_counts"] == {"-2": 1, "-1": 0, "0": 1, "1": 1, "2": 1}
+    assert result["interaction_percentage_points"] == 25
+    assert result["nonzero_sample_indices"] == [0, 1, 2]
+    assert result["nonzero_sample_contrasts"] == [2, -2, 1]
+    reversed_result = paired_interaction(vs, vn, rs, rn)
+    np.testing.assert_allclose(reversed_result["interaction_95ci_percentage_points"],
+                               -np.array(result["interaction_95ci_percentage_points"])[::-1])
+
+
+def test_no_observed_interaction_retains_sampling_uncertainty():
+    flags = np.ones(1000, dtype=bool)
+    result = paired_interaction(flags, flags, flags, flags)
+    lo, hi = result["interaction_95ci_percentage_points"]
+    expected = 300 * (1 - 0.00625 ** (1 / 1000))
+    assert lo == pytest.approx(-expected)
+    assert hi == pytest.approx(expected)
+
+
+def test_interaction_rejects_unpaired_shapes():
+    with pytest.raises(ValueError, match="same-length"):
+        paired_interaction(np.ones(2, dtype=bool), np.ones(3, dtype=bool),
+                           np.ones(2, dtype=bool), np.ones(2, dtype=bool))
+
+
+def test_comparison_records_changed_realization_ids():
+    reference = {
+        "names": ["MW", "M31"], "t_end": 10., "observables": {"MW_m": np.array([1., 2., 3.])},
+        "merge_time_MW-M31": np.array([np.nan, 2., 3.]),
+        "first_pericentre_time": np.ones(3), "first_pericentre_distance": np.ones(3),
+        "min_separation_MW-M31": np.ones(3),
+    }
+    variant = deepcopy(reference)
+    variant["merge_time_MW-M31"] = np.array([1., 2., np.nan])
+    fraction = compare(reference, variant, include_sample_ids=True)["merger_fraction"]
+    assert fraction["gained_sample_indices"] == [0]
+    assert fraction["lost_sample_indices"] == [2]

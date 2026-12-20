@@ -36,6 +36,14 @@ conditional-outcome denominators. Ensemble arrays are regenerated rather than co
 The [screening report](docs/stage3-screening.md) records the results and DR4 protocol gap;
 the [evidence ledger](docs/evidence-ledger.csv) starts the Stage 4 source audit.
 
+**Threshold-friction interactions:** add `--study interaction` to the smoke/full
+commands above. This runs radii 10/20/30 kpc under both logarithm policies at three
+timesteps (18 scenarios, 1,000 matched draws each). Each cell has its own numerical
+gate; quarter-step comparisons report paired effects, interaction contrasts, and
+changed realization IDs. Outputs use separate `smoke_stage3_interaction` and
+`stage3_interaction_n1000` directories. A failed gate remains a failed gate:
+the runner does not adapt tolerances or choose a more favorable timestep.
+
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 
 ## Repository Structure

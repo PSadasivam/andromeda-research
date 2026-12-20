@@ -23,6 +23,17 @@ The port integrates all samples at once (vectorized) and is tested against the u
 
 **Pre-DR4 forecast:** [docs/pre-dr4-forecast.md](docs/pre-dr4-forecast.md) states, before Gaia DR4, what the frozen model expects and which new Andromeda proper motions would raise, lower, or leave it unchanged. The frozen code is git tag `pre-dr4-forecast-v1`.
 
+**Stage 3 screening:** [research issue #1](https://github.com/PSadasivam/andromeda-research/issues/1)
+records the numerical-sensitivity protocol before results. From a clean, committed checkout, run
+`python -W error::RuntimeWarning scripts/run_robustness.py --smoke --workers 2` first, then
+`python -W error::RuntimeWarning scripts/run_robustness.py --workers 2`.
+The eight scenarios use 1,000 matched draws and test timestep, merger threshold, softening,
+and a separately labelled nonnegative Coulomb-log diagnostic. Existing signed-log behavior
+remains the default. These experiments do not modify the frozen forecast or constitute a DR4 update.
+Outputs go to new `runs/smoke_stage3/` and `runs/stage3_screen_n1000/` directories; the runner refuses
+to overwrite them. Summaries include scenario settings, code identity, paired uncertainty, and
+conditional-outcome denominators. Ensemble arrays are regenerated rather than committed.
+
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 
 ## Repository Structure

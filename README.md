@@ -62,6 +62,10 @@ the original forecast note, 90.1% reference, and importance-map support stay fix
 The [first DR4 M31-only update report](docs/dr4-m31-only-update.md) presents all
 three completed experiments alongside the original reference, with explicit
 sampling and retrospective-convention limitations.
+To regenerate the public results/uncertainty figures and their shared JSON
+snapshot from the immutable results commit, run
+`python scripts\plot_dr4_update.py --out-dir ..\deep_space_portal\Images`.
+This reads committed summaries only; it neither reruns nor changes the science.
 
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 

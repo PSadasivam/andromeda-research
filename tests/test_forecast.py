@@ -50,3 +50,59 @@ def test_zero_transverse_velocity_point():
     speed, zero = fc.transverse_speed_model()
     assert speed(*zero) < 1e-6
     assert speed(*fc.MEASUREMENTS["Wu et al. 2025 (2026 forecast input)"]) > speed(*zero)
+
+
+def test_retrospective_conventions_preserve_centres_and_distinct_error_ordering():
+    from scripts.run_dr4_update import uncertainty_conventions
+
+    conventions = uncertainty_conventions()
+    expected = {
+        "primary": (np.sqrt(22.5), np.sqrt(110.5)),
+        "sensitivity_sidewise_average": (
+            (np.sqrt(53) + np.sqrt(5)) / 2, (np.sqrt(305) + np.sqrt(29)) / 2),
+        "sensitivity_larger_side": (np.sqrt(53), np.sqrt(305)),
+    }
+    for name, sigmas in expected.items():
+        assert conventions[name]["pmra"] == pytest.approx((19, sigmas[0]))
+        assert conventions[name]["pmdec"] == pytest.approx((-68, sigmas[1]))
+
+
+@pytest.mark.parametrize("count,category,borderline,coin_flip", [
+    (9510, "raise", True, False), (8510, "lower", True, False),
+    (9010, "unchanged", False, False), (4999, "lower", False, True),
+])
+def test_retrospective_update_keeps_frozen_decision_rule(count, category, borderline, coin_flip):
+    from scripts.run_dr4_update import decision_summary
+
+    decision = decision_summary(count, 10000)
+    assert decision["category"] == category
+    assert decision["borderline"] is borderline
+    assert decision["coin_flip_or_worse"] is coin_flip
+    p = count / 10000
+    assert decision["combined_sampling_se"] == pytest.approx(
+        np.sqrt((p * (1 - p) + 0.901 * 0.099) / 10000))
+    assert decision["map_prediction"] is None
+
+
+def test_dr4_pairing_rejects_an_unintended_m33_change():
+    from copy import deepcopy
+    from scripts.run_dr4_update import uncertainty_conventions, validate_observables
+
+    original = CONFIGS["wu2026"]
+    params = deepcopy(original)
+    params["M31"].update(uncertainty_conventions()["primary"])
+    before = sample_observables(original, 100)
+    after = sample_observables(params, 100)
+    reference = {f"obs_{g}_{k}": v for (g, k), v in before.items()}
+
+    class Archive(dict):
+        @property
+        def files(self):
+            return list(self)
+
+    result = {"metadata": {"n_samples": 100, "parameters": params},
+              "observables": {f"{g}_{k}": v for (g, k), v in after.items()}}
+    validate_observables(result, Archive(reference), original)
+    result["observables"]["M33_pmra"][0] += 1
+    with pytest.raises(AssertionError):
+        validate_observables(result, Archive(reference), original)

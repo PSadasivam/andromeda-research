@@ -45,8 +45,20 @@ changed realization IDs. Outputs use separate `smoke_stage3_interaction` and
 the runner does not adapt tolerances or choose a more favorable timestep.
 The [interaction report](docs/stage3-interactions.md) records the completed
 18-run study, per-cell convergence checks, and follow-up source audit.
-The [DR4 uncertainty proposal](docs/dr4-uncertainty-proposal.md) is a dated,
-retrospective clarification pending approval, not an executed forecast update.
+The [DR4 uncertainty convention](docs/dr4-uncertainty-proposal.md) was explicitly
+approved retrospectively on 20 December 2026 for the M31-only update and two
+separately labelled sensitivity experiments. The runner uses an isolated
+checkout of `pre-dr4-forecast-v1`, validates its identity and pinned dependencies,
+and changes only the two M31 proper-motion priors:
+
+```powershell
+python -W error::RuntimeWarning scripts\run_dr4_update.py --frozen-root C:\path\to\frozen-checkout --smoke --workers 2
+python -W error::RuntimeWarning scripts\run_dr4_update.py --frozen-root C:\path\to\frozen-checkout --workers 2
+```
+
+Initialize the frozen checkout's upstream submodule first. The runner refuses
+existing output directories. Full results use `runs/dr4_m31_only_n10000`;
+the original forecast note, 90.1% reference, and importance-map support stay fixed.
 
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 

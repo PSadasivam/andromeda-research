@@ -1,9 +1,16 @@
 # Proposed DR4 asymmetric-error clarification
 
-**Dated:** 20 December 2026. **Status: proposal only; awaiting approval.**
+**Dated:** 20 December 2026. **Status: approved retrospectively at 08:19:15 UTC.**
 This is a retrospective clarification, written after the measurements were public.
 It is not part of the original preregistration and does not change the
-[frozen forecast note](pre-dr4-forecast.md). No DR4 forecast has been run.
+[frozen forecast note](pre-dr4-forecast.md).
+
+The user approved the primary convention and both documented sensitivity
+conventions for three separately labelled frozen-model M31-only experiments.
+The [execution record](https://github.com/PSadasivam/andromeda-research/issues/1#issuecomment-7883270239)
+was posted before execution. Solar-track validation and the three-clock figure
+remain a separate research track. The proposal below is retained to document
+what was approved; its conditional wording describes the pre-approval boundary.
 
 ## Source and chronology
 

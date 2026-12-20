@@ -6,10 +6,12 @@ from pathlib import Path
 import subprocess
 
 import matplotlib
+import numpy as np
+import astropy.units as u
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Ellipse, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_COMMIT = "7c45b1d958f73c6dc42ebfae39825a6fe1a9a354"
@@ -26,6 +28,22 @@ def committed_json(path):
         ["git", "-C", str(ROOT), "show", f"{RESULTS_COMMIT}:{path}"],
         check=True, capture_output=True, text=True, encoding="utf-8").stdout
     return json.loads(text)
+
+
+def pericentre_summary(entry):
+    summary = entry["summary"]
+    distance = summary["first_pericentre_distance_kpc"]
+    time = summary["first_pericentre_time_code_units"]
+    if (distance is None or time is None or not 0 < distance["n"] <= summary["n_samples"]
+            or distance["n"] != time["n"]):
+        raise ValueError("pericentre comparison requires nonempty, consistent finite-outcome summaries")
+    return {
+        "n_finite": distance["n"],
+        "n_undefined_or_censored": summary["n_samples"] - distance["n"],
+        "median_distance_kpc": distance["median"],
+        "median_distance_ly": (distance["median"] * u.kpc).to_value(u.lyr),
+        "median_time_gyr": time["median"] * entry["metadata"]["time_unit_gyr"],
+    }
 
 
 def publication_data():
@@ -49,6 +67,7 @@ def publication_data():
             "interval_percent": [100 * v for v in pair["fraction_95ci"]],
             "m31_pm": {k: entry["metadata"]["parameters"]["M31"][k] for k in ("pmra", "pmdec")},
             "decision": entry.get("decision"),
+            "pericentre": pericentre_summary(entry),
         })
     return {
         "results_commit": RESULTS_COMMIT, "model_commit": report["frozen_model_commit"],
@@ -56,6 +75,8 @@ def publication_data():
         "protocol": report["protocol"], "approval_utc": report["approval_utc"],
         "completed_utc": report["completed_utc"], "horizon_gyr": reference["summary"]["horizon_gyr"],
         "interval_method": "Wilson 95% Monte Carlo sampling interval; not systematic or model uncertainty",
+        "pericentre_distance_ratio": (
+            rows[1]["pericentre"]["median_distance_kpc"] / rows[0]["pericentre"]["median_distance_kpc"]),
         "rows": rows,
     }
 
@@ -126,6 +147,54 @@ def input_figure(data):
     return fig
 
 
+def pericentre_figure(data):
+    fig, ax = plt.subplots(figsize=(10, 8), facecolor="#081522")
+    fig.subplots_adjust(left=0.055, right=0.945, top=0.86, bottom=0.24)
+    ax.set(xlim=(0, 820), ylim=(0, 500), facecolor="#081522")
+    ax.axis("off")
+    stars = np.random.default_rng(31)
+    ax.scatter(stars.uniform(0, 820, 90), stars.uniform(0, 500, 90),
+               s=stars.uniform(0.5, 4, 90), color="#ccd8e4", alpha=0.3, linewidths=0)
+    ax.plot([0, 820], [250, 250], color="#334155", linewidth=1)
+    reference, primary = (data["rows"][i]["pericentre"] for i in (0, 1))
+    for summary, y, label, precision in (
+        (reference, 390, "Original frozen reference", 1),
+        (primary, 145, "DR4 primary convention", 2),
+    ):
+        left, right = 60, 60 + summary["median_distance_kpc"]
+        ax.text(0, y + 80, label, color="#d5e3f3", fontsize=17, weight="bold")
+        for x, angle in ((left, 28), (right, -28)):
+            for width in np.linspace(100, 12, 30):
+                ax.add_patch(Ellipse((x, y), width, width * 0.42, angle=angle,
+                                     facecolor="#9cc8e5", alpha=0.04, edgecolor="none"))
+            ax.add_patch(Ellipse((x, y), 8, 5, angle=angle, facecolor="#fff4c9", edgecolor="none"))
+        bar_y = y - 62
+        bar, = ax.plot([left, right], [bar_y, bar_y], color="#c4d4e7", linewidth=1.8)
+        bar.set_gid(f"distance-{precision}")
+        ax.vlines([left, right], bar_y - 10, bar_y + 10, color="#c4d4e7", linewidth=1.8)
+        if precision == 1:
+            ax.text(right + 42, bar_y, f"{summary['median_distance_kpc']:.1f} kpc",
+                    color="#f1f5f9", fontsize=18, va="center")
+        else:
+            ax.text((left + right) / 2, bar_y - 30, f"{summary['median_distance_kpc']:.2f} kpc",
+                    color="#f1f5f9", fontsize=20, weight="bold", ha="center", va="top")
+    fig.suptitle("Median first-pericentre distance", x=0.055, y=0.96, ha="left",
+                 color="#f1f5f9", fontsize=20, weight="bold")
+    fig.text(0.055, 0.905, "Original model inputs versus DR4 primary inputs",
+             color="#aebfd0", fontsize=12)
+    for x, label, value in (
+        (0.055, "Original median", f"{round(reference['median_distance_ly'], -2):,.0f} light-years"),
+        (0.53, "DR4 primary median", f"{primary['median_distance_ly'] / 1e6:.2f} million light-years"),
+    ):
+        fig.text(x, 0.17, label, color="#aebfd0", fontsize=12)
+        fig.text(x, 0.125, value, color="#f1f5f9", fontsize=16, weight="bold")
+    fig.text(0.055, 0.035,
+             "Centre-to-centre separations use one common scale. Galaxy sizes and orientations are schematic,\n"
+             "not to scale or simulated trajectories. Separate finite-subset medians, not a matched orbit pair.",
+             color="#bac9d8", fontsize=10, linespacing=1.6)
+    return fig
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, required=True)
@@ -133,10 +202,11 @@ def main():
     data = publication_data()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for name, figure in (("andromeda_dr4_results", outcome_figure(data)),
-                         ("andromeda_dr4_inputs", input_figure(data))):
+                         ("andromeda_dr4_inputs", input_figure(data)),
+                         ("andromeda_dr4_pericentre", pericentre_figure(data))):
         for suffix, dpi in (("", 150), ("_large", 240)):
             path = args.out_dir / f"{name}{suffix}.png"
-            figure.savefig(path, dpi=dpi, facecolor="white")
+            figure.savefig(path, dpi=dpi, facecolor=figure.get_facecolor())
             print(f"Wrote {path}")
         plt.close(figure)
     (args.out_dir / "andromeda_dr4_results.json").write_text(

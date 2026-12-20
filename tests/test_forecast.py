@@ -106,3 +106,42 @@ def test_dr4_pairing_rejects_an_unintended_m33_change():
     result["observables"]["M33_pmra"][0] += 1
     with pytest.raises(AssertionError):
         validate_observables(result, Archive(reference), original)
+
+
+def test_public_pericentre_summary_converts_code_time_and_preserves_censoring():
+    from scripts.plot_dr4_update import pericentre_summary
+
+    entry = {"metadata": {"time_unit_gyr": 0.5}, "summary": {
+        "n_samples": 10, "first_pericentre_distance_kpc": {"median": 2, "n": 8},
+        "first_pericentre_time_code_units": {"median": 4, "n": 8},
+    }}
+    result = pericentre_summary(entry)
+    assert result["median_time_gyr"] == 2
+    assert result["median_distance_ly"] == pytest.approx(6523.127554, rel=1e-8)
+    assert result["n_finite"] == 8 and result["n_undefined_or_censored"] == 2
+    entry["summary"]["first_pericentre_time_code_units"] = None
+    with pytest.raises(ValueError, match="nonempty"):
+        pericentre_summary(entry)
+
+
+def test_pericentre_schematic_uses_common_scale_for_galaxy_centres_and_brackets():
+    import matplotlib.pyplot as plt
+    from scripts.plot_dr4_update import pericentre_figure
+
+    data = {"rows": [
+        {"pericentre": {"median_distance_kpc": 25, "median_distance_ly": 81539}},
+        {"pericentre": {"median_distance_kpc": 700, "median_distance_ly": 2283094}},
+    ]}
+    fig = pericentre_figure(data)
+    try:
+        ax = fig.axes[0]
+        bars = [line for line in ax.lines if line.get_gid()]
+        lengths = [np.diff(line.get_xdata())[0] for line in bars]
+        assert lengths == [25, 700]
+        centres = [patch.center for patch in ax.patches if patch.width == 8]
+        assert [centres[1][0] - centres[0][0], centres[3][0] - centres[2][0]] == lengths
+        pixels = [np.diff(ax.transData.transform([[0, 0], [length, 0]])[:, 0])[0]
+                  for length in lengths]
+        assert pixels[1] / pixels[0] == pytest.approx(28)
+    finally:
+        plt.close(fig)

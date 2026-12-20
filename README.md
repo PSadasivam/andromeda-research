@@ -33,6 +33,8 @@ remains the default. These experiments do not modify the frozen forecast or cons
 Outputs go to new `runs/smoke_stage3/` and `runs/stage3_screen_n1000/` directories; the runner refuses
 to overwrite them. Summaries include scenario settings, code identity, paired uncertainty, and
 conditional-outcome denominators. Ensemble arrays are regenerated rather than committed.
+The [screening report](docs/stage3-screening.md) records the results and DR4 protocol gap;
+the [evidence ledger](docs/evidence-ledger.csv) starts the Stage 4 source audit.
 
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 

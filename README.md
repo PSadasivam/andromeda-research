@@ -43,6 +43,10 @@ gate; quarter-step comparisons report paired effects, interaction contrasts, and
 changed realization IDs. Outputs use separate `smoke_stage3_interaction` and
 `stage3_interaction_n1000` directories. A failed gate remains a failed gate:
 the runner does not adapt tolerances or choose a more favorable timestep.
+The [interaction report](docs/stage3-interactions.md) records the completed
+18-run study, per-cell convergence checks, and follow-up source audit.
+The [DR4 uncertainty proposal](docs/dr4-uncertainty-proposal.md) is a dated,
+retrospective clarification pending approval, not an executed forecast update.
 
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 

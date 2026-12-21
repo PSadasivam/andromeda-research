@@ -38,7 +38,9 @@ def accelerations(pos, mass, softening):
     return G * np.einsum("sijk,sij,sj->sik", dx, inv_r3, mass)
 
 
-def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme):
+def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme, coulomb_log="signed"):
+    if coulomb_log not in ("signed", "nonnegative"):
+        raise ValueError(f"unknown Coulomb logarithm policy: {coulomb_log}")
     fric = np.zeros_like(pos)
     if scheme == "none":
         return fric
@@ -60,7 +62,10 @@ def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme):
             y = v / (np.sqrt(2.0) * sigma_v)
             integral = erf(y) - 2.0 * y / np.sqrt(np.pi) * np.exp(-y * y)
             epsilon = np.where(r_s[:, i] > 8.0, 2.2 * r_s[:, i] - 14.0, 0.45 * r_s[:, i])
-            fricmag = (4.0 * np.pi * G**2 * np.log(r / epsilon) * mass[:, i] * rho * integral
+            log_lambda = np.log(r / epsilon)
+            if coulomb_log == "nonnegative":
+                log_lambda = np.maximum(0.0, log_lambda)
+            fricmag = (4.0 * np.pi * G**2 * log_lambda * mass[:, i] * rho * integral
                        / np.maximum(v, 5.0) ** 3)
             fricmag = np.where(active, fricmag, 0.0)[:, None] * dv
             if scheme == "proportional":
@@ -77,7 +82,7 @@ def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme):
 
 
 def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
-              friction="proportional", track_every=10, track_samples=200):
+              friction="proportional", track_every=10, track_samples=200, *, coulomb_log="signed"):
     """Integrate all samples; returns per-sample merger and pericentre summaries."""
     names = ics["names"]
     pos = ics["positions"].copy()
@@ -89,7 +94,7 @@ def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
     r_s, r_200, vmax = nfw_halo_properties(mass, conc)
 
     acc = accelerations(pos, mass, softening)
-    fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction)
+    fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction, coulomb_log)
     vel -= (np.sum(mass[:, :, None] * vel, axis=1) / np.sum(mass, axis=1)[:, None])[:, None, :]
 
     alive = np.ones((n_s, n_body), dtype=bool)
@@ -112,7 +117,7 @@ def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
         vel += (acc + fric) * dt / 2.0
         pos += vel * dt
         acc = accelerations(pos, mass, softening)
-        fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction)
+        fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction, coulomb_log)
         vel += (acc + fric) * dt / 2.0
 
         for l in range(n_body):
@@ -164,6 +169,7 @@ def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
     result = {
         "names": names, "t_end": t_end, "dt": dt, "softening": softening,
         "merger_threshold": merger_threshold, "friction": friction,
+        "coulomb_log": coulomb_log,
         "first_pericentre_time": to_time(peri_step), "first_pericentre_distance": peri_dist,
         "track_dt": dt * track_every, "mw_m31_separation_track": track,
     }

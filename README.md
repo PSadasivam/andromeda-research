@@ -23,6 +23,53 @@ The port integrates all samples at once (vectorized) and is tested against the u
 
 **Pre-DR4 forecast:** [docs/pre-dr4-forecast.md](docs/pre-dr4-forecast.md) states, before Gaia DR4, what the frozen model expects and which new Andromeda proper motions would raise, lower, or leave it unchanged. The frozen code is git tag `pre-dr4-forecast-v1`.
 
+**Stage 3 screening:** [research issue #1](https://github.com/PSadasivam/andromeda-research/issues/1)
+records the numerical-sensitivity protocol before results. From a clean, committed checkout, run
+`python -W error::RuntimeWarning scripts/run_robustness.py --smoke --workers 2` first, then
+`python -W error::RuntimeWarning scripts/run_robustness.py --workers 2`.
+The eight scenarios use 1,000 matched draws and test timestep, merger threshold, softening,
+and a separately labelled nonnegative Coulomb-log diagnostic. Existing signed-log behavior
+remains the default. These experiments do not modify the frozen forecast or constitute a DR4 update.
+Outputs go to new `runs/smoke_stage3/` and `runs/stage3_screen_n1000/` directories; the runner refuses
+to overwrite them. Summaries include scenario settings, code identity, paired uncertainty, and
+conditional-outcome denominators. Ensemble arrays are regenerated rather than committed.
+The [screening report](docs/stage3-screening.md) records the results and DR4 protocol gap;
+the [evidence ledger](docs/evidence-ledger.csv) starts the Stage 4 source audit.
+
+**Threshold-friction interactions:** add `--study interaction` to the smoke/full
+commands above. This runs radii 10/20/30 kpc under both logarithm policies at three
+timesteps (18 scenarios, 1,000 matched draws each). Each cell has its own numerical
+gate; quarter-step comparisons report paired effects, interaction contrasts, and
+changed realization IDs. Outputs use separate `smoke_stage3_interaction` and
+`stage3_interaction_n1000` directories. A failed gate remains a failed gate:
+the runner does not adapt tolerances or choose a more favorable timestep.
+The [interaction report](docs/stage3-interactions.md) records the completed
+18-run study, per-cell convergence checks, and follow-up source audit.
+The [DR4 uncertainty convention](docs/dr4-uncertainty-proposal.md) was explicitly
+approved retrospectively on 20 December 2026 for the M31-only update and two
+separately labelled sensitivity experiments. The runner uses an isolated
+checkout of `pre-dr4-forecast-v1`, validates its identity and pinned dependencies,
+and changes only the two M31 proper-motion priors:
+
+```powershell
+python -W error::RuntimeWarning scripts\run_dr4_update.py --frozen-root C:\path\to\frozen-checkout --smoke --workers 2
+python -W error::RuntimeWarning scripts\run_dr4_update.py --frozen-root C:\path\to\frozen-checkout --workers 2
+```
+
+Initialize the frozen checkout's upstream submodule first. The runner refuses
+existing output directories. Full results use `runs/dr4_m31_only_n10000`;
+the original forecast note, 90.1% reference, and importance-map support stay fixed.
+The [first DR4 M31-only update report](docs/dr4-m31-only-update.md) presents all
+three completed experiments alongside the original reference, with explicit
+sampling and retrospective-convention limitations.
+To regenerate the public results/uncertainty figures and their shared JSON
+snapshot from the immutable results commit, run
+`python scripts\plot_dr4_update.py --out-dir ..\deep_space_portal\Images`.
+This reads committed summaries only; it neither reruns nor changes the science.
+The first-pericentre comparison converts code time to physical Gyr, reports
+finite-subset denominators, and draws centre separations on one common scale.
+Its galaxy shapes are schematic, not trajectory samples or to-scale galaxy sizes.
+
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 
 ## Repository Structure

@@ -48,7 +48,7 @@ def main():
         "smoke_only": args.smoke, "study": args.study, "scenarios": {},
         "limitations": [
             "Sampling intervals do not include observational or model uncertainty.",
-            "First pericentres without rebound before merger use the merger threshold as an upper bound.",
+            "First pericentres without rebound before merger use the merger threshold as an upper bound.",  # us-english: ignore (text recorded in run reports)
             "Minimum separations include all samples but exclude the merger-detection step.",
             "Common-finite paired summaries condition on outcomes in both runs; denominators are reported.",
             "The nonnegative logarithm is an unvalidated diagnostic, not a physical replacement.",

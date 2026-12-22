@@ -42,12 +42,12 @@ def _gaussian_weights(samples, centres, sigma, clip):
 
 
 def predict_grid(pmra, pmdec, merged, centres_ra, centres_dec, sigma, box, clip=CLIP_SIGMA):
-    """Merger fraction expected if M31's proper-motion prior became N(centre, sigma) truncated at clip.
+    """Merger fraction expected if M31's proper-motion prior became N(center, sigma) truncated at clip.
 
     Importance-reweights a scan whose M31 proper motions are uniform over `box`
     ((ra_lo, ra_hi), (dec_lo, dec_hi)); every other input keeps its fiducial prior, so the
     uniform density cancels. Returns fraction and effective sample size, shaped (dec, ra);
-    centres whose truncated prior leaves the box are NaN.
+    centers whose truncated prior leaves the box are NaN.
     """
     w_ra = _gaussian_weights(pmra, centres_ra, sigma[0], clip)
     w_dec = _gaussian_weights(pmdec, centres_dec, sigma[1], clip)

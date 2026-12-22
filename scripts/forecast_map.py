@@ -136,7 +136,7 @@ def main():
         Line2D([], [], ls="--", color="#555", label="Sideways speed vs Milky Way"),
     ]
     fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8.5, frameon=False, bbox_to_anchor=(0.5, -0.08))
-    fig.text(0.5, -0.12, "Colour = where a new central value would move the 90.1% forecast. "
+    fig.text(0.5, -0.12, "Color = where a new central value would move the 90.1% forecast. "
              f"{merged.size:,} simulated futures, frozen 2026 model; blank areas are outside the scan.",
              ha="center", fontsize=8.5, color="#555")
     fig.tight_layout()

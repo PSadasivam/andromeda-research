@@ -1,7 +1,7 @@
 """Vectorized port of the Sawala et al. (2025) orbit integrator (upstream commit e04820e).
 
 Integrates all Monte Carlo samples simultaneously. Units follow upstream: kpc, km/s,
-1e10 Msun, G = 43007, so one time unit is 1 kpc/(km/s) = 0.9778 Gyr (labelled "Gyr" upstream).
+1e10 Msun, G = 43007, so one time unit is 1 kpc/(km/s) = 0.9778 Gyr (labeled "Gyr" upstream).
 """
 
 import numpy as np
@@ -83,7 +83,7 @@ def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme, coulomb_l
 
 def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
               friction="proportional", track_every=10, track_samples=200, *, coulomb_log="signed"):
-    """Integrate all samples; returns per-sample merger and pericentre summaries."""
+    """Integrate all samples; returns per-sample merger and pericenter summaries."""
     names = ics["names"]
     pos = ics["positions"].copy()
     vel = ics["velocities"].copy()

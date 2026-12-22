@@ -28,7 +28,7 @@ records the numerical-sensitivity protocol before results. From a clean, committ
 `python -W error::RuntimeWarning scripts/run_robustness.py --smoke --workers 2` first, then
 `python -W error::RuntimeWarning scripts/run_robustness.py --workers 2`.
 The eight scenarios use 1,000 matched draws and test timestep, merger threshold, softening,
-and a separately labelled nonnegative Coulomb-log diagnostic. Existing signed-log behavior
+and a separately labeled nonnegative Coulomb-log diagnostic. Existing signed-log behavior
 remains the default. These experiments do not modify the frozen forecast or constitute a DR4 update.
 Outputs go to new `runs/smoke_stage3/` and `runs/stage3_screen_n1000/` directories; the runner refuses
 to overwrite them. Summaries include scenario settings, code identity, paired uncertainty, and
@@ -46,8 +46,8 @@ the runner does not adapt tolerances or choose a more favorable timestep.
 The [interaction report](docs/stage3-interactions.md) records the completed
 18-run study, per-cell convergence checks, and follow-up source audit.
 The [DR4 uncertainty convention](docs/dr4-uncertainty-proposal.md) was explicitly
-approved retrospectively on 20 December 2026 for the M31-only update and two
-separately labelled sensitivity experiments. The runner uses an isolated
+approved retrospectively on December 20, 2026, for the M31-only update and two
+separately labeled sensitivity experiments. The runner uses an isolated
 checkout of `pre-dr4-forecast-v1`, validates its identity and pinned dependencies,
 and changes only the two M31 proper-motion priors:
 
@@ -66,11 +66,11 @@ To regenerate the public results/uncertainty figures and their shared JSON
 snapshot from the immutable results commit, run
 `python scripts\plot_dr4_update.py --out-dir ..\deep_space_portal\Images`.
 This reads committed summaries only; it neither reruns nor changes the science.
-The first-pericentre comparison converts code time to physical Gyr, reports
-finite-subset denominators, and draws centre separations on one common scale.
+The first-pericenter comparison converts code time to physical Gyr, reports
+finite-subset denominators, and draws center separations on one common scale.
 Its galaxy shapes are schematic, not trajectory samples or to-scale galaxy sizes.
 
-**Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labelled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
+**Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labeled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 
 ## Repository Structure
 
@@ -106,6 +106,18 @@ andromeda-research/
 - Sawala et al. (2025), *No certainty of a Milky Way-Andromeda collision*, Nature Astronomy 9, 1206. [doi:10.1038/s41550-025-02563-1](https://doi.org/10.1038/s41550-025-02563-1)
 - Wu et al. (2026), *The Fate of the Milky Way-Andromeda System: To Merge or Not?*, [arXiv:2603.22863](https://arxiv.org/abs/2603.22863)
 - Wu et al. (2025), *Revisiting the proper motions of M31 and M33 using massive supergiant stars with Gaia DR3*, A&A 701, A265. [doi:10.1051/0004-6361/202555477](https://doi.org/10.1051/0004-6361/202555477)
+
+## Writing standard
+
+Text in this repository follows US English and month-first dates
+([ADR-007](https://github.com/PSadasivam/deep-space-portal/blob/main/docs/us-english-adr.md)). Dated research
+records keep their original wording: `docs/pre-dr4-forecast.md`, `docs/dr4-m31-only-update.md`,
+`docs/reproduction-log.md`, `docs/evidence-ledger.csv` and everything under `runs/`. Result-file keys such as
+`pericentre` are identifiers and stay unchanged. Check new text with: <!-- us-english: ignore -->
+
+```powershell
+python scripts\check_us_english.py
+```
 
 ## License
 

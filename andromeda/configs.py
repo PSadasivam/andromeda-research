@@ -6,7 +6,7 @@ heliocentric line-of-sight velocity in km/s.
 
 from copy import deepcopy
 
-# ICRS centres from the CDS Sesame resolver (as queried upstream), resolved 2026-10-28 and pinned.
+# ICRS centers from the CDS Sesame resolver (as queried upstream), resolved 2026-10-28 and pinned.
 SKY_COORDS_DEG = {
     "M31": (10.68470833, 41.26875),
     "M33": (23.46206906, 30.66017511),

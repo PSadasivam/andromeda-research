@@ -1,6 +1,6 @@
 # Stage 3: first paired robustness screen
 
-**Research date:** 20 December 2026. **Status:** bounded screening complete, not Stage 3 certification.
+**Research date:** December 20, 2026. **Status:** bounded screening complete, not Stage 3 certification.
 
 Protocol: [andromeda-research issue #1](https://github.com/PSadasivam/andromeda-research/issues/1),
 created at 07:21:31 UTC before simulation results. Code was committed as
@@ -64,8 +64,8 @@ The preregistered **half-step versus quarter-step** screen passed:
 | Paired fraction interval | -0.437 to +0.437 pp | wholly inside +/-1 pp |
 | Common-merger median absolute time difference, n=915 | 0.000978 Gyr | <=0.05 Gyr |
 | Common-merger 95th-percentile absolute time difference | 0.007089 Gyr | <=0.2 Gyr |
-| Common-finite pericentre median absolute distance difference, n=998 | 0.01781 kpc | <=1 kpc |
-| Common-finite pericentre 95th-percentile absolute distance difference | 0.16377 kpc | <=5 kpc |
+| Common-finite pericenter median absolute distance difference, n=998 | 0.01781 kpc | <=1 kpc |
+| Common-finite pericenter 95th-percentile absolute distance difference | 0.16377 kpc | <=5 kpc |
 
 This is a convergence screen for the baseline configuration and these draws.
 It does **not** establish convergence of every model variant, conservation in the
@@ -99,13 +99,13 @@ this eight-scenario batch.
 The targeted arXiv search for `"Gaia DR4" AND (M31 OR Andromeda OR M33)` and the
 [ESA DR4 papers list](https://www.cosmos.esa.int/web/gaia/dr4-papers) located:
 
-1. **2 December:** [Gaia Collaboration / Jimenez-Arranz et al., arXiv:2612.04025v1](https://arxiv.org/html/2612.04025v1).
+1. **December 2:** [Gaia Collaboration / Jimenez-Arranz et al., arXiv:2612.04025v1](https://arxiv.org/html/2612.04025v1).
    Table 4 and section 4.3 report the adopted full-sample systemic motions with
    statistical and systematic uncertainties. The earliest qualifying paper located
    is therefore earlier than the Wu paper below; this is a targeted audit, not a
    claim of exhaustive publication coverage.
-2. **7 December:** [Wu et al., arXiv:2612.10982v1](https://arxiv.org/abs/2612.10982v1),
-   revised on 8 December. It reports sharper supergiant-based motions and a 94.3%
+2. **December 7:** [Wu et al., arXiv:2612.10982v1](https://arxiv.org/abs/2612.10982v1),
+   revised on December 8. It reports sharper supergiant-based motions and a 94.3%
    merger result with its updated inputs. That published percentage is not our
    frozen M31-only experiment and must not be substituted for it.
 
@@ -169,11 +169,11 @@ See [README](../README.md) for the smoke/full commands. Run from the recorded co
 commit using its research environment; do not modify the frozen tag.
 
 - [Full report](../runs/stage3_screen_n1000/report.json): settings, environment,
-  code identity, all-sample minimum separations, finite-pericentre denominators,
+  code identity, all-sample minimum separations, finite-pericenter denominators,
   merger-conditional times, paired summaries, and the numerical gate.
 - Each scenario directory contains its summary and locally regenerated
   `ensemble.npz`. Arrays are ignored by git, as for the earlier ensembles.
 - Failed or absent encounters are not assigned infinite merger times. First
-  pericentres without a rebound before merger use the threshold as an upper bound;
+  pericenters without a rebound before merger use the threshold as an upper bound;
   minimum separations exclude the actual absorption step. These definitions limit
   physical interpretation even when the numerical screen passes.

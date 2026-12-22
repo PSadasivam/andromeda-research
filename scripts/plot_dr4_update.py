@@ -36,7 +36,7 @@ def pericentre_summary(entry):
     time = summary["first_pericentre_time_code_units"]
     if (distance is None or time is None or not 0 < distance["n"] <= summary["n_samples"]
             or distance["n"] != time["n"]):
-        raise ValueError("pericentre comparison requires nonempty, consistent finite-outcome summaries")
+        raise ValueError("pericenter comparison requires nonempty, consistent finite-outcome summaries")
     return {
         "n_finite": distance["n"],
         "n_undefined_or_censored": summary["n_samples"] - distance["n"],
@@ -67,7 +67,7 @@ def publication_data():
             "interval_percent": [100 * v for v in pair["fraction_95ci"]],
             "m31_pm": {k: entry["metadata"]["parameters"]["M31"][k] for k in ("pmra", "pmdec")},
             "decision": entry.get("decision"),
-            "pericentre": pericentre_summary(entry),
+            "pericentre": pericentre_summary(entry),  # us-english: ignore (data key read by the portal)
         })
     return {
         "results_commit": RESULTS_COMMIT, "model_commit": report["frozen_model_commit"],
@@ -76,7 +76,7 @@ def publication_data():
         "completed_utc": report["completed_utc"], "horizon_gyr": reference["summary"]["horizon_gyr"],
         "interval_method": "Wilson 95% Monte Carlo sampling interval; not systematic or model uncertainty",
         "pericentre_distance_ratio": (
-            rows[1]["pericentre"]["median_distance_kpc"] / rows[0]["pericentre"]["median_distance_kpc"]),
+            rows[1]["pericentre"]["median_distance_kpc"] / rows[0]["pericentre"]["median_distance_kpc"]),  # us-english: ignore (data key)
         "rows": rows,
     }
 
@@ -107,7 +107,7 @@ def outcome_figure(data):
     fig.text(0.05, 0.05,
              "10,000 matched draws per experiment; horizon 9.77792221 Gyr.\n"
              "Whiskers: Wilson 95% sampling intervals only. Zero events is not proof of zero probability.\n"
-             "Our calculations, 20 Dec 2026; results 7c45b1d; frozen model pre-dr4-forecast-v1.",
+             "Our calculations, Dec 20, 2026; results 7c45b1d; frozen model pre-dr4-forecast-v1.",
              fontsize=9, color="#444", linespacing=1.6)
     return fig
 
@@ -127,7 +127,7 @@ def input_figure(data):
     updated = data["rows"][1]["m31_pm"]
     new_ra, new_dec = updated["pmra"][0], updated["pmdec"][0]
     ax.scatter([ra[0], new_ra], [dec[0], new_dec], marker="x", color="#111", zorder=4)
-    ax.annotate(f"Original centre\n({ra[0]:g}, {dec[0]:g})", (ra[0], dec[0]), xytext=(12, 12),
+    ax.annotate(f"Original center\n({ra[0]:g}, {dec[0]:g})", (ra[0], dec[0]), xytext=(12, 12),
                 textcoords="offset points", fontsize=10)
     ax.annotate(f"All three updates\n({new_ra:g}, {new_dec:g})", (new_ra, new_dec), xytext=(42, -72),
                 fontsize=10, arrowprops={"arrowstyle": "-", "color": "#555"})
@@ -140,9 +140,9 @@ def input_figure(data):
     fig.subplots_adjust(left=0.13, right=0.97, top=0.91, bottom=0.34)
     fig.text(0.08, 0.025,
              "Rectangles are coordinatewise sampling bounds, not 2D confidence regions.\n"
-             "The new centre and parts of each prior lie outside the original scan support.\n"
+             "The new center and parts of each prior lie outside the original scan support.\n"
              "No map extrapolation: all three outcomes come from direct frozen-model runs.\n"
-             "Our visualization of committed inputs (7c45b1d), 20 Dec 2026.",
+             "Our visualization of committed inputs (7c45b1d), Dec 20, 2026.",
              fontsize=9, color="#444", linespacing=1.6)
     return fig
 
@@ -156,7 +156,7 @@ def pericentre_figure(data):
     ax.scatter(stars.uniform(0, 820, 90), stars.uniform(0, 500, 90),
                s=stars.uniform(0.5, 4, 90), color="#ccd8e4", alpha=0.3, linewidths=0)
     ax.plot([0, 820], [250, 250], color="#334155", linewidth=1)
-    reference, primary = (data["rows"][i]["pericentre"] for i in (0, 1))
+    reference, primary = (data["rows"][i]["pericentre"] for i in (0, 1))  # us-english: ignore (data key)
     for summary, y, label, precision in (
         (reference, 390, "Original frozen reference", 1),
         (primary, 145, "DR4 primary convention", 2),
@@ -178,7 +178,7 @@ def pericentre_figure(data):
         else:
             ax.text((left + right) / 2, bar_y - 30, f"{summary['median_distance_kpc']:.2f} kpc",
                     color="#f1f5f9", fontsize=20, weight="bold", ha="center", va="top")
-    fig.suptitle("Median first-pericentre distance", x=0.055, y=0.96, ha="left",
+    fig.suptitle("Median first-pericenter distance", x=0.055, y=0.96, ha="left",
                  color="#f1f5f9", fontsize=20, weight="bold")
     fig.text(0.055, 0.905, "Original model inputs versus DR4 primary inputs",
              color="#aebfd0", fontsize=12)
@@ -189,7 +189,7 @@ def pericentre_figure(data):
         fig.text(x, 0.17, label, color="#aebfd0", fontsize=12)
         fig.text(x, 0.125, value, color="#f1f5f9", fontsize=16, weight="bold")
     fig.text(0.055, 0.035,
-             "Centre-to-centre separations use one common scale. Galaxy sizes and orientations are schematic,\n"
+             "Center-to-center separations use one common scale. Galaxy sizes and orientations are schematic,\n"
              "not to scale or simulated trajectories. Separate finite-subset medians, not a matched orbit pair.",
              color="#bac9d8", fontsize=10, linespacing=1.6)
     return fig

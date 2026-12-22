@@ -1,12 +1,12 @@
 # Proposed DR4 asymmetric-error clarification
 
-**Dated:** 20 December 2026. **Status: approved retrospectively at 08:19:15 UTC.**
+**Dated:** December 20, 2026. **Status: approved retrospectively at 08:19:15 UTC.**
 This is a retrospective clarification, written after the measurements were public.
 It is not part of the original preregistration and does not change the
 [frozen forecast note](pre-dr4-forecast.md).
 
 The user approved the primary convention and both documented sensitivity
-conventions for three separately labelled frozen-model M31-only experiments.
+conventions for three separately labeled frozen-model M31-only experiments.
 The [execution record](https://github.com/PSadasivam/andromeda-research/issues/1#issuecomment-7883270239)
 was posted before execution. Solar-track validation and the three-clock figure
 remain a separate research track. The proposal below is retained to document
@@ -18,7 +18,7 @@ experiments without changing the original forecast note.
 
 The earliest qualifying measurement located remains the Gaia Collaboration /
 Jimenez-Arranz et al. paper, [arXiv:2612.04025v1](https://arxiv.org/abs/2612.04025v1),
-dated 2 December 2026. The later Wu paper, arXiv:2612.10982v1, is dated 7 December.
+dated December 2, 2026. The later Wu paper, arXiv:2612.10982v1, is dated December 7.
 This is a targeted chronology audit, not a claim of exhaustive coverage.
 
 The 33-page typeset v1 PDF was checked against the HTML: Table 4 on PDF page 8
@@ -28,7 +28,7 @@ Errors are bootstrap 15.9/84.1-percentile errors, not a supplied Gaussian likeli
 The adopted full stellar sample has the following component values after converting
 mas/year to microarcseconds/year by multiplying by 1,000:
 
-| Galaxy/component | Centre | Statistical lower / upper | Systematic lower / upper |
+| Galaxy/component | Center | Statistical lower / upper | Systematic lower / upper |
 |---|---:|---:|---:|
 | M31 RA cosine-declination | 19 | 7 / 2 | 2 / 1 |
 | M31 declination | -68 | 17 / 2 | 4 / 5 |
@@ -55,7 +55,7 @@ sigma      = sqrt(sigma_stat**2 + sigma_sys**2)
 This is a transparent symmetric-width approximation, not a reconstruction of
 the bootstrap posterior, proof of Gaussianity, or a uniquely mandated choice.
 It preserves the width of each separate quoted interval before quadrature;
-it does not preserve either asymmetric endpoint about the retained centre.
+it does not preserve either asymmetric endpoint about the retained center.
 
 | Component | Proposed mean | Proposed sigma |
 |---|---:|---:|
@@ -66,7 +66,7 @@ it does not preserve either asymmetric endpoint about the retained centre.
 
 All values above are in microarcseconds/year. Values shown are rounded for
 display; calculate from the quoted component errors rather than rounded sigmas.
-M33 values are preparation for separately labelled experiments, not permission
+M33 values are preparation for separately labeled experiments, not permission
 to substitute M33 in the first M31-only update.
 
 ### Prespecified alternatives, not outcome-based choices
@@ -78,7 +78,7 @@ clarification and report all of them rather than selecting a preferred merger re
    `q_lower = hypot(stat_lower, sys_lower)` and
    `q_upper = hypot(stat_upper, sys_upper)`, then use
    `(q_lower + q_upper) / 2`.
-2. **Larger quadrature side:** use `max(q_lower, q_upper)` with the same centre.
+2. **Larger quadrature side:** use `max(q_lower, q_upper)` with the same center.
    This is wider, but is not necessarily conservative for merger probability:
    the relationship between proper motion, uncertainty, and merger outcome is nonlinear.
 
@@ -91,7 +91,7 @@ clarification and report all of them rather than selecting a preferred merger re
 
 A split-normal distribution, recentered interval, empirical bootstrap sampler,
 or covariance-aware sampler changes the frozen sampling model and belongs in
-another explicitly labelled experiment, not this clarification.
+another explicitly labeled experiment, not this clarification.
 
 ## Execution boundary
 

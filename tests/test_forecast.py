@@ -129,8 +129,8 @@ def test_pericentre_schematic_uses_common_scale_for_galaxy_centres_and_brackets(
     from scripts.plot_dr4_update import pericentre_figure
 
     data = {"rows": [
-        {"pericentre": {"median_distance_kpc": 25, "median_distance_ly": 81539}},
-        {"pericentre": {"median_distance_kpc": 700, "median_distance_ly": 2283094}},
+        {"pericentre": {"median_distance_kpc": 25, "median_distance_ly": 81539}},  # us-english: ignore (data key)
+        {"pericentre": {"median_distance_kpc": 700, "median_distance_ly": 2283094}},  # us-english: ignore (data key)
     ]}
     fig = pericentre_figure(data)
     try:

@@ -1,6 +1,6 @@
 # Stage 3: threshold-friction interaction study
 
-**Research date:** 20 December 2026. **Status:** second bounded batch complete;
+**Research date:** December 20, 2026. **Status:** second bounded batch complete;
 Stage 3 physical validation and Stage 4 synthesis remain open.
 
 ## Main finding
@@ -43,7 +43,7 @@ finite minimum separations. Every observable draw matches the frozen
 also matches its merger times. Reconstructing the interaction analysis from
 the saved arrays reproduces the entire stored analysis; separate checks confirm
 gain/loss IDs, interaction categories, and nonzero-contrast IDs. Every numerical
-gate has nonempty common-merger and common-pericentre sets.
+gate has nonempty common-merger and common-pericenter sets.
 
 The frozen tag still resolves to `b39e80f8eef0fb52e6f4c1bd91ed970045fb9ecb`;
 the frozen configuration, sampling, forecast code, and original note have no changes.
@@ -69,10 +69,10 @@ quarter step for this batch, not selective replacement of earlier results.
 
 Each row compares half step with quarter step. Required: fraction interval
 wholly inside +/-1 pp; common-merger median/p95 absolute time difference at
-most 0.05/0.2 Gyr; common-pericentre median/p95 absolute distance difference
+most 0.05/0.2 Gyr; common-pericenter median/p95 absolute distance difference
 at most 1/5 kpc. Empty common sets cannot pass.
 
-| Cell | Fraction interval (pp) | Common mergers | Time median / p95 (Gyr) | Common pericentres | Distance median / p95 (kpc) | Gate |
+| Cell | Fraction interval (pp) | Common mergers | Time median / p95 (Gyr) | Common pericenters | Distance median / p95 (kpc) | Gate |
 |---|---:|---:|---:|---:|---:|---|
 | 10 signed | -0.437 to +0.437 | 741 | 0.000978 / 0.010511 | 998 | 0.02826 / 0.14279 | Pass |
 | 10 nonnegative | -0.436 to +0.636 | 909 | 0.000733 / 0.005867 | 998 | 0.02899 / 0.14354 | Pass |
@@ -131,20 +131,20 @@ this does not mean the additional mergers have zero time shifts.
 
 For radius changes, quarter-step signed median differences are:
 
-| Radius comparison | Common mergers (reference-only / variant-only) | Merger time (Gyr) | First-pericentre time (Gyr) | First-pericentre distance (kpc) | All-sample minimum separation (kpc) |
+| Radius comparison | Common mergers (reference-only / variant-only) | Merger time (Gyr) | First-pericenter time (Gyr) | First-pericenter distance (kpc) | All-sample minimum separation (kpc) |
 |---|---|---:|---:|---:|---:|
 | 10 vs 20, signed | 739 (176 / 2) | +0.018089 | +0.001467 | -0.10008 | -9.95442 |
 | 10 vs 20, nonnegative | 905 (47 / 5) | +0.020778 | +0.001467 | -0.09717 | -9.98156 |
 | 30 vs 20, signed | 915 (0 / 50) | -0.019556 | -0.013689 | +5.15132 | +9.98792 |
 | 30 vs 20, nonnegative | 952 (0 / 21) | -0.020045 | -0.013689 | +5.16483 | +9.99070 |
 
-All these pericentre comparisons have 998 common finite values, zero values
+All these pericenter comparisons have 998 common finite values, zero values
 finite in only one run, and two undefined/censored in both. Minimum-separation
 comparisons include all 1,000. The complete report also records absolute median
 and p95 changes and every scenario's finite/censored marginal summaries.
 
 **Measurement caveats:** when absorption occurs before a rebound, the first
-pericentre uses the merger radius as an upper bound. Minimum separation excludes
+pericenter uses the merger radius as an upper bound. Minimum separation excludes
 the merger-detection step. Its roughly +/-10-kpc shift under a +/-10-kpc threshold
 change is therefore not a direct physical closest-approach prediction.
 Common-merger summaries condition on outcomes in both runs; non-mergers within
@@ -171,7 +171,7 @@ open. Passing these six numerical screens does not finish Stage 3.
 The earliest located DR4 measurement's typeset PDF now agrees with the HTML
 values and bootstrap-percentile error convention. The source/version, checksum,
 proposed componentwise half-width-then-quadrature conversion, and two separately
-labelled alternatives are in the
+labeled alternatives are in the
 [dated uncertainty proposal](dr4-uncertainty-proposal.md).
 
 **That proposal awaits approval and is explicitly retrospective.** No official
@@ -200,7 +200,7 @@ metallicity with the present solar surface abundance.
 
 Native-grid reuse terms remain unresolved. A concrete licensed alternative was
 located: [MIST v2.5 tables for SEVN, Zenodo 20706522](https://doi.org/10.5281/zenodo.20706522),
-published 15 June 2026, declaring **CC-BY-4.0**. Its nonrotating, alpha=0 archive
+published June 15, 2026, declaring **CC-BY-4.0**. Its nonrotating, alpha=0 archive
 is 44,733,435 bytes, MD5 `aa238dc5b1e2dbf656ecc1b0612a9917`.
 However, these are Trackcruncher-converted tables, not native EEP tracks.
 The record explicitly says incomplete AGB envelopes were manually removed in

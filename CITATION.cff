@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below, and cite Sawala et al. (2025), whose model it ports."
+title: "Andromeda Research: reproducible Milky Way–Andromeda merger forecasts before and after Gaia DR4"
+type: software
+authors:
+  - family-names: Sadasivam
+    given-names: Prabhu
+    orcid: "https://orcid.org/0009-0008-0069-693X"
+    affiliation: "Prabhu's Deep Space Labs"
+version: 1.0.0
+date-released: "2026-12-23"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/PSadasivam/andromeda-research"
+url: "https://prabhusadasivam.com/andromeda"
+abstract: >-
+  A parity-tested port of the public Sawala et al. (2025) semi-analytic Milky Way–Andromeda model;
+  a forecast frozen before Gaia DR4 (git tag pre-dr4-forecast-v1, November 1, 2026); a preregistered
+  robustness screening; and the first frozen-model update using the Gaia DR4 Andromeda proper motion
+  (December 20, 2026). Results are open for verification.
+keywords:
+  - Milky Way
+  - Andromeda
+  - Local Group
+  - galaxy merger
+  - Gaia DR4
+  - preregistration
+  - reproducibility
+references:
+  - type: article
+    authors:
+      - family-names: Sawala
+        given-names: Till
+      - name: "et al."
+    title: "No certainty of a Milky Way–Andromeda collision"
+    journal: "Nature Astronomy"
+    volume: 9
+    start: 1206
+    end: 1217
+    year: 2025
+    doi: "10.1038/s41550-025-02563-1"
+  - type: software
+    authors:
+      - family-names: Sawala
+        given-names: Till
+    title: "MW-M31"
+    repository-code: "https://github.com/TillSawala/MW-M31"
+    commit: "e04820e"
+  - type: article
+    authors:
+      - family-names: Wu
+        given-names: Hao
+      - name: "et al."
+    title: "The Fate of the Milky Way–Andromeda System: To Merge or Not?"
+    year: 2026
+    url: "https://arxiv.org/abs/2603.22863"

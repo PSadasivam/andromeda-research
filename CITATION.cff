@@ -10,6 +10,14 @@ authors:
 version: 1.0.0
 date-released: "2026-12-23"
 license: GPL-3.0-or-later
+doi: "10.5281/zenodo.25578706"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25578706"
+    description: "All versions (resolves to the latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25578707"
+    description: "v1.0.0"
 repository-code: "https://github.com/PSadasivam/andromeda-research"
 url: "https://prabhusadasivam.com/andromeda"
 abstract: >-

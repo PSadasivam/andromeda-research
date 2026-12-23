@@ -1,0 +1,63 @@
+{
+  "upload_type": "software",
+  "title": "Andromeda Research: reproducible Milky Way–Andromeda merger forecasts before and after Gaia DR4",
+  "description": "A parity-tested port of the public Sawala et al. (2025) semi-analytic Milky Way–Andromeda model, used to reproduce the Sawala et al. (2025) and Wu et al. (2026) forecasts; a forecast, materiality threshold and decision rule frozen before Gaia DR4 (git tag pre-dr4-forecast-v1, November 1, 2026); a preregistered robustness screening; and the first frozen-model update using the Gaia DR4 Andromeda (M31) proper motion (December 20, 2026). Every input, seed and version is explicit, and the results are open for verification. Results and discussion: https://prabhusadasivam.com/andromeda. The upstream model (TillSawala/MW-M31) is a pinned git submodule at commit e04820e and is not included in this archive.",
+  "creators": [
+    {
+      "name": "Sadasivam, Prabhu",
+      "affiliation": "Prabhu's Deep Space Labs",
+      "orcid": "0009-0008-0069-693X"
+    }
+  ],
+  "license": "gpl-3.0-or-later",
+  "access_right": "open",
+  "keywords": [
+    "Milky Way",
+    "Andromeda",
+    "M31",
+    "Local Group",
+    "galaxy merger",
+    "Gaia DR4",
+    "proper motions",
+    "Monte Carlo",
+    "preregistration",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1038/s41550-025-02563-1",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/TillSawala/MW-M31",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "arXiv:2603.22863",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2612.04025",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1051/0004-6361/202555477",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://prabhusadasivam.com/andromeda",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://prabhusadasivam.com/andromeda/dr4-update",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-other"
+    }
+  ]
+}

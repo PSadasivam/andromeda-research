@@ -119,6 +119,14 @@ records keep their original wording: `docs/pre-dr4-forecast.md`, `docs/dr4-m31-o
 python scripts\check_us_english.py
 ```
 
+## How to cite
+
+Use GitHub's "Cite this repository" button ([CITATION.cff](CITATION.cff)), and also cite Sawala et al. (2025),
+whose model this ports. Each GitHub release is archived permanently at Zenodo with its own DOI
+([ADR-010](https://github.com/PSadasivam/deep-space-portal/blob/main/docs/zenodo-adr.md)). The pre-DR4
+forecast was frozen as git tag `pre-dr4-forecast-v1` on November 1, 2026, before Zenodo archiving began;
+release v1.0.0 contains that tag's history unchanged.
+
 ## License
 
 GPL-3.0, because the model is derived from the GPL-3.0 upstream code. See [LICENSE](LICENSE).

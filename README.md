@@ -1,5 +1,7 @@
 # Andromeda Research
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25578706.svg)](https://doi.org/10.5281/zenodo.25578706)
+
 Reproducible forecasts of the Milky Way-Andromeda encounter, built to publish a dated forecast before Gaia Data Release 4 and update it openly afterwards.
 
 **ORCID**: [https://orcid.org/0009-0008-0069-693X](https://orcid.org/0009-0008-0069-693X)
@@ -126,6 +128,10 @@ whose model this ports. Each GitHub release is archived permanently at Zenodo wi
 ([ADR-010](https://github.com/PSadasivam/deep-space-portal/blob/main/docs/zenodo-adr.md)). The pre-DR4
 forecast was frozen as git tag `pre-dr4-forecast-v1` on November 1, 2026, before Zenodo archiving began;
 release v1.0.0 contains that tag's history unchanged.
+
+Sadasivam, P. (2026). *Andromeda Research: reproducible Milky Way?Andromeda merger forecasts before and after
+Gaia DR4* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25578707. All versions:
+https://doi.org/10.5281/zenodo.25578706.
 
 ## License
 

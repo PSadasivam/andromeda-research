@@ -67,6 +67,7 @@ def stage3_data(commit):
                                         if "reproduces_stage1_exactly" in v},
                       "satellites": sat, "sawala_gate": fac["E2_sawala_numerical_gate"]["gate"]},
         "sawala_50000": fac["E6_sawala_final_paper_reproduction"],
+        "sawala_figure2": committed_json(commit, "runs/stage5_sawala_figure2/report.json"),
         "solar_parameters": {k: sol["E3_solar_parameters"][k] for k in ("priors", "galaxy_draws_matched")}
         | {"fraction": {k: sol["E3_solar_parameters"]["paired_merger_fraction"][k]
                         for k in ("gains", "losses", "delta_percentage_points", "delta_95ci_percentage_points")}},

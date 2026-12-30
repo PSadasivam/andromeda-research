@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "Andromeda Research: reproducible Milky Way–Andromeda merger forecasts before and after Gaia DR4",
-  "description": "A parity-tested port of the public Sawala et al. (2025) semi-analytic Milky Way–Andromeda model, used to reproduce the Sawala et al. (2025) and Wu et al. (2026) forecasts; a forecast, materiality threshold and decision rule frozen before Gaia DR4 (git tag pre-dr4-forecast-v1, November 1, 2026); a preregistered robustness screening; and the first frozen-model update using the Gaia DR4 Andromeda (M31) proper motion (December 20, 2026). Every input, seed and version is explicit, and the results are open for verification. Results and discussion: https://prabhusadasivam.com/andromeda. The upstream model (TillSawala/MW-M31) is a pinned git submodule at commit e04820e and is not included in this archive.",
+  "description": "A parity-tested port of the public Sawala et al. (2025) semi-analytic Milky Way–Andromeda model, used to reproduce the Sawala et al. (2025) and Wu et al. (2026) forecasts; a forecast, materiality threshold and decision rule frozen before Gaia DR4 (git tag pre-dr4-forecast-v1, November 1, 2026); a preregistered robustness screening; the first frozen-model update using the Gaia DR4 Andromeda (M31) proper motion (December 20, 2026); and, in v1.1.0 (December 30, 2026), the completed Stage 3 stress tests (integrator validation, a factorial attribution of the Sawala-Wu difference, event definitions, solar-frame sampling and a systematic-floor test, registered before running, with failures and null results reported) and Stage 4 three-clock consequences (solar epochs derived from native MIST v2.5 tracks, which are not redistributed). Independent research, not specialist-reviewed. Every input, seed and version is explicit, and the results are open for verification. Results and discussion: https://prabhusadasivam.com/andromeda. The upstream model (TillSawala/MW-M31) is a pinned git submodule at commit e04820e and is not included in this archive.",
   "creators": [
     {
       "name": "Sadasivam, Prabhu",
@@ -21,7 +21,9 @@
     "proper motions",
     "Monte Carlo",
     "preregistration",
-    "reproducibility"
+    "reproducibility",
+    "stellar evolution",
+    "MIST"
   ],
   "related_identifiers": [
     {
@@ -58,6 +60,21 @@
       "identifier": "https://prabhusadasivam.com/andromeda/dr4-update",
       "relation": "isSupplementTo",
       "resource_type": "publication-other"
+    },
+    {
+      "identifier": "https://prabhusadasivam.com/andromeda/stress-tests",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-other"
+    },
+    {
+      "identifier": "https://prabhusadasivam.com/andromeda/three-clocks",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-other"
+    },
+    {
+      "identifier": "arXiv:2602.22012",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ]
 }

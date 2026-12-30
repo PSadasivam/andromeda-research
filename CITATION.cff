@@ -24,6 +24,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25784579"
     description: "v1.1.1"
+  - type: doi
+    value: "10.5281/zenodo.25797026"
+    description: "v1.2.0"
 repository-code: "https://github.com/PSadasivam/andromeda-research"
 url: "https://prabhusadasivam.com/andromeda"
 abstract: >-

@@ -87,3 +87,11 @@ The final Nature Astronomy paper (and the preprint text) report **54% from 50,00
 The registered check reran the Sawala fiducial with the first 50,000 upstream-seed draws: **52.40%** (26,202 of 50,000; Wilson 95% 51.97-52.84%). That is 1.60 percentage points below the published 54%, or **5.1 combined sampling standard errors**. Even allowing the full +/-0.5 pp from the published rounding, it remains outside two standard errors. **The Sawala fiducial fraction is not reproduced within the Stage 1 tolerance.** The median merger time among mergers is 7.55 code units (7.38 Gyr), consistent with the published 7.6.
 
 Untested explanations include library-version differences in the random draws (Python 3.10/NumPy 1.26/SciPy 1.13 upstream) and differences between the public notebook and the published configuration. The Wu (2026) reproduction (90.1% versus 90%), on which the frozen forecast rests, is unaffected; both factorial corners match these Stage 1 arrays exactly.
+
+## Addendum 2, December 30, 2026: the first addendum is retracted
+
+*Appended by the Stage 5 review ([stage5-review.md](stage5-review.md)). Addendum 1 above is left unchanged as a record of the error.*
+
+Addendum 1 was wrong. It relied on a literature-audit reading that the published 54% came from 50,000 samples. The Methods text does say the fiducial model used 50,000 samples, but the **54% is the Figure 2 percentage**, and the public notebook (cell 55) draws Figure 2 from the `N_stats = 2500` summaries; 50,000 samples are used only for Figure 3. The original Stage 1 comparison above (54% against our first 2,500 draws) was the right one.
+
+A committed check ([scripts/check_sawala_figure2.py](../scripts/check_sawala_figure2.py), [report](../runs/stage5_sawala_figure2/report.json)) reran all four Figure 2 systems at 2,500 draws: MW-M31 43.68% (published 44%), MW-M31-M33 63.36% (63%), MW-M31-LMC 37.16% (37%), and the four-body system 53.48% (54%). **All four are within two combined sampling standard errors; the Sawala reproduction passes.** The 52.40% from 50,000 draws is consistent: 20 disjoint 2,500-draw blocks of that run range from 50.44% to 53.76% (standard deviation 1.02 pp), and the published text describes the full system as "just over 50%". No library-version explanation is needed.

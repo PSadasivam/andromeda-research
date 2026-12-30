@@ -1,0 +1,86 @@
+{
+  "purpose": "Retraction check for the December 30 reproduction-log addendum (see docs/stage5-review.md)",
+  "research_commit": "8ced2b5fdb06cde5fee511f54443d41689b01e4b",
+  "computed_utc": "2026-12-30T08:16:48.957848+00:00",
+  "source_of_published_values": "arXiv:2408.00064v1 Figure 2; upstream notebook cell 55 reads N_stats = 2500",
+  "figure2_systems": [
+    {
+      "galaxies": [
+        "MW",
+        "M31"
+      ],
+      "merged": 1092,
+      "n": 2500,
+      "fraction": 0.4368,
+      "wilson_95ci": [
+        0.4174692031527506,
+        0.45632472302451343
+      ],
+      "published": 0.44,
+      "difference_pp": -0.31999999999999806,
+      "within_two_combined_se": true
+    },
+    {
+      "galaxies": [
+        "MW",
+        "M31",
+        "M33"
+      ],
+      "merged": 1584,
+      "n": 2500,
+      "fraction": 0.6336,
+      "wilson_95ci": [
+        0.6145213898224461,
+        0.6522686649673884
+      ],
+      "published": 0.63,
+      "difference_pp": 0.36000000000000476,
+      "within_two_combined_se": true
+    },
+    {
+      "galaxies": [
+        "MW",
+        "M31",
+        "LMC"
+      ],
+      "merged": 929,
+      "n": 2500,
+      "fraction": 0.3716,
+      "wilson_95ci": [
+        0.3528681484429488,
+        0.390725840815923
+      ],
+      "published": 0.37,
+      "difference_pp": 0.15999999999999903,
+      "within_two_combined_se": true
+    },
+    {
+      "galaxies": [
+        "MW",
+        "M31",
+        "LMC",
+        "M33"
+      ],
+      "merged": 1337,
+      "n": 2500,
+      "fraction": 0.5348,
+      "wilson_95ci": [
+        0.5152094299410084,
+        0.5542837879234097
+      ],
+      "published": 0.54,
+      "difference_pp": -0.5199999999999982,
+      "within_two_combined_se": true
+    }
+  ],
+  "n50000_run": {
+    "fraction": 0.52404,
+    "first_2500": 0.5348,
+    "disjoint_2500_blocks": {
+      "n_blocks": 20,
+      "min": 0.5044,
+      "max": 0.5376,
+      "sd": 0.010248203950474754
+    }
+  }
+}

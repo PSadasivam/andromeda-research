@@ -7,6 +7,13 @@ research, not specialist-reviewed. Protocol registered before any batch-3 run:
 `cf09f1e`; a smoke-only guard fix `4eaa63b` preceded every full run). Machine-readable
 reports: `runs/stage3c_{validation,factorial,solar,definition,floor}/report.json`.
 
+> **Correction, December 30, 2026 (Stage 5 review).** The version of this report archived
+> in release v1.1.0 said our port does **not** reproduce Sawala et al. (2025), based on a
+> misreading that their 54% came from 50,000 samples. It comes from 2,500-sample runs, and
+> all four of their Figure 2 percentages reproduce at that size. The E6 entry and summary
+> row below are corrected; the registered E6 run and its report are unchanged. See
+> [stage5-review.md](stage5-review.md) and reproduction-log addendum 2.
+
 The frozen `pre-dr4-forecast-v1` tag, its 90.1% reference, and the published DR4
 experiment are unchanged. All new integrator options default to frozen behavior; a
 200-draw default run is bit-identical to the frozen ensemble, and the upstream parity tests pass (42 tests in total). Every result below is a diagnostic of the frozen
@@ -23,7 +30,7 @@ semi-analytic model, not a replacement forecast.
 | Does sampling the Sun's frame matter? | No: +0.01 pp (-0.47 to +0.49) | Null |
 | Is the threshold sensitivity physics or definition? | **Definition.** Absorption radius changes outcomes by at most 0.3 pp | Answered |
 | Does a systematic floor cap the gain from better astrometry? | Registered metric: **no** (saturates; null). Secondary metric: a DR4-sized floor leaves about 10 pp more outcomes unsettled, equally for both halos | Null on primary |
-| Does our port reproduce Sawala (2025)? | **No:** 52.40% of 50,000 vs published 54% (5.1 standard errors) | Stage 1 verdict corrected |
+| Does our port reproduce Sawala (2025)? | **Yes.** All four Figure 2 percentages reproduce at their 2,500-draw size (four-body: 53.48% vs 54%); 50,000 draws give 52.40% ("just over 50%") | Corrected in the Stage 5 review (an earlier version of this row said "No") |
 
 ## E1. Physical validation
 
@@ -192,12 +199,14 @@ support and is not used.
 
 ## E6. Literature reconciliation
 
-- **Sawala (2025) final paper:** 54% of 50,000 fiducial samples (not 2,500). Our
-  50,000-draw rerun gives **52.40%** (51.97-52.84%), 1.60 pp low and 5.1 combined
-  standard errors away, beyond the Stage 1 tolerance even allowing for rounding. The
-  median merger time (7.55 code units) agrees with the published 7.6. See the
-  [reproduction-log addendum](reproduction-log.md). The frozen forecast rests on the
-  Wu configuration, which reproduces (90.1% versus 90%).
+- **Sawala (2025) final paper (corrected):** the registered E6 check compared our 50,000-draw
+  rerun (**52.40%**, 51.97-52.84%) with the published 54% on the premise that 54% was a
+  50,000-sample value; that premise was wrong. The 54% is the Figure 2 percentage, computed
+  from 2,500-sample runs (upstream notebook cell 55), and our 2,500-draw reruns of all four
+  Figure 2 systems agree within two combined standard errors (53.48%, 43.68%, 63.36%,
+  37.16% vs 54%, 44%, 63%, 37%). The 52.40% from 50,000 draws matches the text's "just over
+  50%". The median merger time (7.55 code units) agrees with the published 7.6. See
+  reproduction-log addenda 1 (retracted) and 2.
 - **Wu (2026)** is published (ApJL 1001 L19) with unchanged values.
 - **History (Topic 9):** the timing argument tracks the mass within the MW-M31
   separation (Sawala et al. 2023); constrained simulations give MW and M31 halo masses

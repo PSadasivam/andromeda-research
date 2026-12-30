@@ -1,0 +1,86 @@
+{
+  "protocol": "docs/stage5-later-measurement-protocol.md",
+  "measurements": {
+    "primary_wempe_laporte": {
+      "source": "https://arxiv.org/abs/2612.35499v1",
+      "locator": "Appendix B.5 (result); Table 2 row 5",
+      "pmra": [
+        32.5,
+        2.6
+      ],
+      "pmdec": [
+        -28.0,
+        2.7
+      ]
+    },
+    "sensitivity_wu_dr4": {
+      "source": "https://arxiv.org/abs/2612.10982v2",
+      "locator": "Abstract; as quoted in arXiv:2612.35499v1 B.6",
+      "pmra": [
+        36.6,
+        2.2
+      ],
+      "pmdec": [
+        -24.9,
+        2.3
+      ]
+    }
+  },
+  "frozen_model_commit": "b39e80f8eef0fb52e6f4c1bd91ed970045fb9ecb",
+  "runner_commit": "ed65b0eddfd753cf9167f5a8dfcbb2d8017cc54c",
+  "model_module_sha256": {
+    "configs.py": "5db34333aae66cd237ca275ef994a32566a54e7502cfdf30b265d71219b2654d",
+    "ensemble.py": "baf60585434868d7b600f52fca32e11e614059e1da5c18b9ce0de0414698bd81",
+    "forecast.py": "26f4576d2146b73baf16d1af23773908c24884c19206f1985ecf91e919919b81",
+    "initial_conditions.py": "bcee0253a926a6eaf016f91185e975ee8e8a02d45253f431dcdd2f6138e3c038",
+    "integrator.py": "ee7450fdaeb28ad6a75cd8bd3397e023265769334947d46c385047fe4b4e4138"
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "astropy": "8.0.2",
+    "astropy-iers-data": "0.2026.10.19.0.52.1",
+    "colossus": "1.4.0",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "reference_fraction": 0.901,
+  "computed_utc": "2026-12-30T08:28:34.489484+00:00",
+  "scan_run": "wu2026_m31pm_scan_n100000",
+  "predictions": {
+    "primary_wempe_laporte": {
+      "inside_scan_support": true,
+      "scan_box": [
+        [
+          5.399999999999999,
+          86.4
+        ],
+        [
+          -53.5,
+          12.5
+        ]
+      ],
+      "fraction": 0.8801420775435888,
+      "n_eff": 1376.5407449459083,
+      "se": 0.008754175107621448,
+      "category": "unchanged"
+    },
+    "sensitivity_wu_dr4": {
+      "inside_scan_support": true,
+      "scan_box": [
+        [
+          5.399999999999999,
+          86.4
+        ],
+        [
+          -53.5,
+          12.5
+        ]
+      ],
+      "fraction": 0.9207006900598828,
+      "n_eff": 955.747608600449,
+      "se": 0.00874021927497862,
+      "category": "unchanged"
+    }
+  }
+}

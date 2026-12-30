@@ -248,7 +248,8 @@ def study_factorial(s):
         "within_two_combined_se": bool(abs(diff) <= 2 * combined_se),
         "note": "Published value is rounded to a whole percent; rounding adds up to +/-0.5 pp.",
         "median_merge_time_gyr": cell_summary(big)["merge_time_gyr"],
-        "median_merge_time_code_units": float(np.nanmedian(big["merge_time_MW-M31"])),
+        "median_merge_time_code_units": (float(np.median(big["merge_time_MW-M31"][np.isfinite(big["merge_time_MW-M31"])]))
+                                         if k else None),
     }
 
 

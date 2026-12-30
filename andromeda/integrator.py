@@ -38,10 +38,27 @@ def accelerations(pos, mass, softening):
     return G * np.einsum("sijk,sij,sj->sik", dx, inv_r3, mass)
 
 
-def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme, coulomb_log="signed"):
+def total_energy(pos, vel, mass, softening):
+    """Kinetic plus softened pairwise potential energy per sample (1e10 Msun (km/s)^2)."""
+    kinetic = 0.5 * np.sum(mass * np.sum(vel**2, axis=-1), axis=1)
+    dx = pos[:, None, :, :] - pos[:, :, None, :]
+    inv_r = (np.sum(dx**2, axis=-1) + softening**2) ** -0.5
+    pair = mass[:, :, None] * mass[:, None, :] * inv_r
+    n = mass.shape[1]
+    upper = np.triu(np.ones((n, n), dtype=bool), k=1)
+    return kinetic - G * np.sum(pair[:, upper], axis=1)
+
+
+def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme, coulomb_log="signed",
+                       *, power=None):
+    """Friction accelerations. If `power` is a dict, it receives per-sample friction power
+    split into "injected" (negative Coulomb logarithm) and "dissipated" parts."""
     if coulomb_log not in ("signed", "nonnegative"):
         raise ValueError(f"unknown Coulomb logarithm policy: {coulomb_log}")
     fric = np.zeros_like(pos)
+    if power is not None:
+        power["injected"] = np.zeros(pos.shape[0])
+        power["dissipated"] = np.zeros(pos.shape[0])
     if scheme == "none":
         return fric
     n_body = mass.shape[1]
@@ -67,14 +84,22 @@ def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme, coulomb_l
                 log_lambda = np.maximum(0.0, log_lambda)
             fricmag = (4.0 * np.pi * G**2 * log_lambda * mass[:, i] * rho * integral
                        / np.maximum(v, 5.0) ** 3)
-            fricmag = np.where(active, fricmag, 0.0)[:, None] * dv
+            coefficient = np.where(active, fricmag, 0.0)
+            fricmag = coefficient[:, None] * dv
             if scheme == "proportional":
                 total = mass[:, i] + mass[:, j]
                 share_i = np.divide(mass[:, j], total, out=np.zeros_like(total), where=total > 0)
                 share_j = np.divide(mass[:, i], total, out=np.zeros_like(total), where=total > 0)
+                if power is not None:
+                    # Pair power is -c * mu * |dv|^2 with mu the reduced mass; c < 0 injects energy.
+                    pair_power = -coefficient * mass[:, i] * share_i * v**2
+                    power["injected"] += np.maximum(pair_power, 0.0)
+                    power["dissipated"] += np.minimum(pair_power, 0.0)
                 fric[:, i] -= fricmag * share_i[:, None]
                 fric[:, j] += fricmag * share_j[:, None]
             elif scheme == "hierarchical":
+                if power is not None:
+                    raise ValueError("power diagnostics support proportional friction only")
                 fric[:, i] -= fricmag
             else:
                 raise ValueError(f"unknown dynamical friction scheme: {scheme}")
@@ -82,20 +107,56 @@ def dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, scheme, coulomb_l
 
 
 def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
-              friction="proportional", track_every=10, track_samples=200, *, coulomb_log="signed"):
-    """Integrate all samples; returns per-sample merger and pericenter summaries."""
+              friction="proportional", track_every=10, track_samples=200, *, coulomb_log="signed",
+              satellite_threshold=None, absorb_primary=True, event_radii=(), diagnostics=False,
+              return_state=False, refresh_after_merger=False):
+    """Integrate all samples; returns per-sample merger and pericenter summaries.
+
+    Optional Stage 3 diagnostics, all off by default so frozen results are unchanged:
+    `satellite_threshold` sets the absorption radius for every pair except MW-M31;
+    `absorb_primary=False` never absorbs MW-M31; `event_radii` records the first MW-M31
+    crossing of each radius; `diagnostics` returns energy, momentum, and friction-work
+    accounting; `return_state` returns final positions, velocities, and masses.
+    `refresh_after_merger` recomputes forces after an absorption; upstream (and the default)
+    reuses pre-absorption forces for the next half-kick, which does not conserve momentum.
+    """
     names = ics["names"]
     pos = ics["positions"].copy()
     vel = ics["velocities"].copy()
     mass = ics["masses"].copy()
     conc = ics["concentrations"]
     n_s, n_body = mass.shape
+    if satellite_threshold is None:
+        satellite_threshold = merger_threshold
 
     r_s, r_200, vmax = nfw_halo_properties(mass, conc)
 
     acc = accelerations(pos, mass, softening)
-    fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction, coulomb_log)
+    power = {} if diagnostics else None
+    fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction, coulomb_log, power=power)
     vel -= (np.sum(mass[:, :, None] * vel, axis=1) / np.sum(mass, axis=1)[:, None])[:, None, :]
+
+    if diagnostics:
+        diag = {
+            "energy_initial": total_energy(pos, vel, mass, softening),
+            "momentum_initial": np.sum(mass[:, :, None] * vel, axis=1),
+            "angular_momentum_initial": np.sum(mass[:, :, None] * np.cross(pos, vel), axis=1),
+            "momentum_scale": np.sum(mass * np.linalg.norm(vel, axis=-1), axis=1),
+            "angular_momentum_scale": np.sum(mass * np.linalg.norm(np.cross(pos, vel), axis=-1), axis=1),
+            "mass_initial": mass.sum(axis=1),
+            "friction_work": np.zeros(n_s), "merger_energy_jump": np.zeros(n_s),
+            "injected_work_before_flag": np.zeros(n_s), "dissipated_work_before_flag": np.zeros(n_s),
+            "max_mass_error": np.zeros(n_s), "max_momentum_error": np.zeros(n_s),
+            "max_absorption_momentum_error": np.zeros(n_s),
+            "max_relative_energy_error": np.zeros(n_s),
+        }
+
+    def kick(acc, fric):
+        nonlocal vel
+        new = vel + (acc + fric) * dt / 2.0
+        if diagnostics:
+            diag["friction_work"] += np.sum(mass[:, :, None] * 0.5 * (vel + new) * fric * dt / 2.0, axis=(1, 2))
+        vel = new
 
     alive = np.ones((n_s, n_body), dtype=bool)
     absorbed_step = np.full((n_s, n_body), -1)
@@ -113,17 +174,36 @@ def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
     track = np.full((n_tracked, n_steps // track_every + 1), np.nan, dtype=np.float32)
     track[:, 0] = d_start[:n_tracked]
 
+    event_step = {float(r): np.full(n_s, -1) for r in event_radii}
+
     for step in range(n_steps):
-        vel += (acc + fric) * dt / 2.0
+        kick(acc, fric)
         pos += vel * dt
         acc = accelerations(pos, mass, softening)
-        fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction, coulomb_log)
-        vel += (acc + fric) * dt / 2.0
+        fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction, coulomb_log, power=power)
+        kick(acc, fric)
+        if diagnostics:
+            before_flag = alive[:, 0] & alive[:, 1] & (merge_step[0, 1] < 0)
+            diag["injected_work_before_flag"] += np.where(before_flag, power["injected"] * dt, 0.0)
+            diag["dissipated_work_before_flag"] += np.where(before_flag, power["dissipated"] * dt, 0.0)
+            energy_before_mergers = total_energy(pos, vel, mass, softening)
+            momentum_before_mergers = np.sum(mass[:, :, None] * vel, axis=1)
+        merged_now = False
+
+        d_primary = np.linalg.norm(pos[:, 1] - pos[:, 0], axis=-1)
+        for radius, steps in event_step.items():
+            # Upstream checks MW-M31 before satellite pairs, so use pre-absorption positions.
+            newly = (steps < 0) & alive[:, 0] & alive[:, 1] & (d_primary < radius)
+            steps[newly] = step
 
         for l in range(n_body):
             for m in range(l):
+                primary = (l, m) == (1, 0)
+                if primary and not absorb_primary:
+                    continue
+                radius = merger_threshold if primary else satellite_threshold
                 close = (alive[:, l] & alive[:, m]
-                         & (np.linalg.norm(pos[:, l] - pos[:, m], axis=-1) < merger_threshold))
+                         & (np.linalg.norm(pos[:, l] - pos[:, m], axis=-1) < radius))
                 if not close.any():
                     continue
                 keep_l = mass[:, l] > mass[:, m]
@@ -138,7 +218,27 @@ def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
                 mass[idx, remove] = 0.0
                 alive[idx, remove] = False
                 absorbed_step[idx, remove] = step
+                merged_now = True
 
+        if refresh_after_merger and merged_now:
+            acc = accelerations(pos, mass, softening)
+            fric = dynamical_friction(pos, vel, mass, conc, r_s, r_200, vmax, friction, coulomb_log)
+
+        if diagnostics:
+            energy_now = total_energy(pos, vel, mass, softening)
+            diag["merger_energy_jump"] += energy_now - energy_before_mergers
+            momentum = np.sum(mass[:, :, None] * vel, axis=1)
+            diag["max_absorption_momentum_error"] = np.maximum(
+                diag["max_absorption_momentum_error"],
+                np.linalg.norm(momentum - momentum_before_mergers, axis=-1) / diag["momentum_scale"])
+            diag["max_mass_error"] = np.maximum(
+                diag["max_mass_error"], np.abs(mass.sum(axis=1) - diag["mass_initial"]) / diag["mass_initial"])
+            diag["max_momentum_error"] = np.maximum(
+                diag["max_momentum_error"],
+                np.linalg.norm(momentum - diag["momentum_initial"], axis=-1) / diag["momentum_scale"])
+            drift = energy_now - diag["energy_initial"] - diag["friction_work"] - diag["merger_energy_jump"]
+            diag["max_relative_energy_error"] = np.maximum(
+                diag["max_relative_energy_error"], np.abs(drift / diag["energy_initial"]))
         for (a, b), steps in merge_step.items():
             gone = ~(alive[:, a] & alive[:, b])
             newly = gone & (steps < 0)
@@ -180,6 +280,18 @@ def integrate(ics, t_end=10.0, dt=0.001, softening=20.0, merger_threshold=20.0,
     # Pair "merge" times follow upstream (either galaxy gone); absorption times record each galaxy's own fate.
     for k, name in enumerate(names):
         result[f"absorbed_time_{name}"] = to_time(absorbed_step[:, k])
+    for radius, steps in event_step.items():
+        result[f"event_time_r{radius:g}"] = to_time(steps)
+    if satellite_threshold != merger_threshold or not absorb_primary or event_step:
+        result.update(satellite_threshold=satellite_threshold, absorb_primary=absorb_primary)
+    if diagnostics:
+        diag["energy_final"] = total_energy(pos, vel, mass, softening)
+        diag["momentum_final"] = np.sum(mass[:, :, None] * vel, axis=1)
+        diag["angular_momentum_final"] = np.sum(mass[:, :, None] * np.cross(pos, vel), axis=1)
+        diag["mass_final"] = mass.sum(axis=1)
+        result.update({f"diag_{k}": v for k, v in diag.items()})
+    if return_state:
+        result.update(final_positions=pos, final_velocities=vel, final_masses=mass)
     return result
 
 

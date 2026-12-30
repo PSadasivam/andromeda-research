@@ -124,7 +124,7 @@ mass of 1.3e12 Msun with maximal tidal geometry (an upper bound inside overlappi
 it is negligible today:** M31 perturbs the Sun's galactic orbit at about three parts
 in 100,000. (c) **Near first pericenter, the Sun's galactic orbit can be rearranged:**
 M31's tide becomes comparable to the Milky Way's own pull (Cox & Loeb 2008 find a 12%
-chance that solar analogues enter tidal material after first passage; van der Marel
+chance that Sun-like stars enter tidal material after first passage; van der Marel
 et al. 2012 an 85% chance of a larger final galactocentric radius). (d) **Earth's orbit
 around the Sun is not:** even then, M31's tide on the Earth-Sun pair is about 1e-17 of
 the Sun's gravity, comparable to the Milky Way's present tide (2.2e-17). The solar clock,

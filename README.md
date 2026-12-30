@@ -93,6 +93,17 @@ published. Results: [Stage 3 completion report](docs/stage3-completion.md) and
 [Stage 4 consequences report](docs/stage4-consequences.md). Both are independent research, not
 specialist-reviewed. All new integrator options default to frozen behavior.
 
+**Stage 5 review and later-measurement update:** the [Stage 5 review](docs/stage5-review.md) retracts
+a mistaken Sawala reproduction claim and reviews two DR4 reanalyses reporting foreground bias in the
+first M31 measurement. A separately labeled later-measurement update
+([protocol](docs/stage5-later-measurement-protocol.md), [results](docs/stage5-later-measurement-update.md))
+records the preregistered map's predictions before running the frozen model:
+
+```powershell
+python -W error::RuntimeWarning -m scripts.run_later_measurement_update --frozen-root ..\andromeda-frozen --predict-only
+python -W error::RuntimeWarning -m scripts.run_later_measurement_update --frozen-root ..\andromeda-frozen --workers 12
+```
+
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labeled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 
 ## Repository Structure
@@ -151,8 +162,9 @@ forecast was frozen as git tag `pre-dr4-forecast-v1` on November 1, 2026, before
 release v1.0.0 contains that tag's history unchanged.
 
 Sadasivam, P. (2026). *Andromeda Research: reproducible Milky Way–Andromeda merger forecasts before and after
-Gaia DR4* (v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25783859. All versions:
-https://doi.org/10.5281/zenodo.25578706. Earlier release: v1.0.0, https://doi.org/10.5281/zenodo.25578707.
+Gaia DR4* (v1.1.1). Zenodo. https://doi.org/10.5281/zenodo.25784579. All versions:
+https://doi.org/10.5281/zenodo.25578706. Earlier releases: v1.1.0, https://doi.org/10.5281/zenodo.25783859;
+v1.0.0, https://doi.org/10.5281/zenodo.25578707.
 
 ## License
 

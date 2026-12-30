@@ -99,7 +99,12 @@ combined standard errors under our convention.
    independently favor a nearly radial orbit (|v_tan| < 51 km/s, 68%). That is a different
    method and is not used to set our inputs.
 
-## C. Proposed experiment (awaiting approval; not run)
+## C. Proposed experiment
+
+**Update, December 30, 2026:** approved, registered as
+[issue #13](https://github.com/PSadasivam/andromeda-research/issues/13), and run. Results:
+[stage5-later-measurement-update.md](stage5-later-measurement-update.md). The proposal below
+is kept as written.
 
 A separately labeled **later-measurement update** under the frozen rule, registered in a new
 issue before any number is computed:

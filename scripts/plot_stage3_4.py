@@ -1,4 +1,4 @@
-"""Generate public Stage 3/4 figures and data snapshots from committed batch-3 results.
+"""Generate public Stage 3/4 figures and Stage 3-5 data snapshots from committed batch-3 results.
 
 Reads only committed report.json files at RESULTS_COMMIT; it neither reruns nor changes the science.
 Usage: python scripts/plot_stage3_4.py --out-dir ..\\deep_space_portal\\Images
@@ -103,6 +103,31 @@ def stage4_data(commit):
     }
 
 
+def stage5_data(commit):
+    report = committed_json(commit, "runs/later_measurement_m31_only_n10000/report.json")
+    predictions = committed_json(commit, "runs/later_measurement_map_predictions/predictions.json")
+    if report["smoke_only"] or not report.get("completed_utc"):
+        raise ValueError("publication requires the completed later-measurement report")
+    rows = []
+    for key, entry in report["scenarios"].items():
+        pair = entry["summary"]["pairs"]["MW-M31"]
+        pred = predictions["predictions"][key]
+        m = report["measurements"][key]
+        rows.append({
+            "key": key, "source": m["source"], "pmra": m["pmra"], "pmdec": m["pmdec"],
+            "merged": pair["merged"], "n": entry["summary"]["n_samples"], "percent": 100 * pair["fraction"],
+            "interval_percent": [100 * v for v in pair["fraction_95ci"]],
+            "merge_time_gyr": pair["merge_time_gyr"],
+            "pericentre_distance_kpc": entry["summary"]["first_pericentre_distance_kpc"],  # us-english: ignore
+            "category": entry["decision"]["category"], "borderline": entry["decision"]["borderline"],
+            "delta_percentage_points": entry["decision"]["delta_percentage_points"],
+            "map_prediction_percent": 100 * pred["fraction"], "map_prediction_se_percent": 100 * pred["se"],
+        })
+    return {"results_commit": commit, "protocol_issue": "https://github.com/PSadasivam/andromeda-research/issues/13",
+            "predictions_computed_utc": predictions["computed_utc"], "completed_utc": report["completed_utc"],
+            "reference_percent": 100 * report["reference_fraction"], "rows": rows}
+
+
 def _style(ax):
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
@@ -205,6 +230,7 @@ def main():
     d3, d4 = stage3_data(commit), stage4_data(commit)
     (out / "andromeda_stage3_results.json").write_text(json.dumps(d3, indent=2), encoding="utf-8")
     (out / "andromeda_stage4_results.json").write_text(json.dumps(d4, indent=2), encoding="utf-8")
+    (out / "andromeda_stage5_results.json").write_text(json.dumps(stage5_data(commit), indent=2), encoding="utf-8")
     for name, figure in (("andromeda_three_clocks", clocks_figure(d4)),
                          ("andromeda_stage3_attribution", attribution_figure(d3))):
         for suffix, dpi in (("", 150), ("_large", 240)):

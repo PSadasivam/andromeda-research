@@ -77,3 +77,13 @@ These are properties of the upstream model, recorded for the Topic 9 stress test
 ## Next
 
 Stage 2 is in [pre-dr4-forecast.md](pre-dr4-forecast.md): the materiality threshold, the decision rule, and the M31 proper-motion map in the frozen Wu (2026) configuration.
+
+## Addendum, December 30, 2026: Sawala sample size and 50,000-draw check
+
+*Appended by Stage 3 batch 3 (protocol: [stage3-4-protocol.md](stage3-4-protocol.md), E6). The record above is unchanged.*
+
+The final Nature Astronomy paper (and the preprint text) report **54% from 50,000 fiducial samples**, not from 2,500. The comparison above therefore used the wrong sample size. Against 50,000 samples, the 10,000-draw 52.3% is about three combined standard errors away, and the "Passed" verdict for Sawala does not hold.
+
+The registered check reran the Sawala fiducial with the first 50,000 upstream-seed draws: **52.40%** (26,202 of 50,000; Wilson 95% 51.97-52.84%). That is 1.60 percentage points below the published 54%, or **5.1 combined sampling standard errors**. Even allowing the full +/-0.5 pp from the published rounding, it remains outside two standard errors. **The Sawala fiducial fraction is not reproduced within the Stage 1 tolerance.** The median merger time among mergers is 7.55 code units (7.38 Gyr), consistent with the published 7.6.
+
+Untested explanations include library-version differences in the random draws (Python 3.10/NumPy 1.26/SciPy 1.13 upstream) and differences between the public notebook and the published configuration. The Wu (2026) reproduction (90.1% versus 90%), on which the frozen forecast rests, is unaffected; both factorial corners match these Stage 1 arrays exactly.

@@ -40,8 +40,8 @@ need for the calibrated interpolation. Their epochs remain in the report as alte
 | Solar epoch, time from today | Primary track | Grid [Fe/H]=0.00 / +0.25 (meteoritic anchor) |
 |---|---:|---:|
 | Luminosity 10% above today | **1.08** (1.08) Gyr | 1.01 / 1.29 Gyr |
-| End of the main sequence (EEP 454) | **6.24** (6.19) Gyr | 5.78 / 7.78 Gyr |
-| Red-giant-branch tip (EEP 605) | **7.46** (7.41) Gyr | 6.98 / 9.07 Gyr |
+| End of the main sequence (EEP 454) | **6.23** (6.19) Gyr | 5.78 / 7.78 Gyr |
+| Red-giant-branch tip (EEP 605) | **7.45** (7.41) Gyr | 6.98 / 9.07 Gyr |
 | Radius at the RGB tip | 158 Rsun = 0.73 AU | 154 / 172 Rsun |
 | Largest radius (thermally pulsing AGB) | **1.08 AU** at 7.58 Gyr | 1.25 / 1.26 AU |
 | White-dwarf cooling begins | 7.58 Gyr, 0.543 Msun | 0.544 / 0.541 Msun |

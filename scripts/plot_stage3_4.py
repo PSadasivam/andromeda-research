@@ -123,9 +123,10 @@ def clocks_figure(d4):
     ax.axvline(0, color=GOLD, lw=2)
     ax.text(0.08, len(rows) - 0.42, "Today", color=GOLD, fontsize=10, fontweight="bold")
     yc = y[rows[0]]
-    for t, label in ((1.3, "CK92: 1.3"), (1.8, "KT17: 1.8")):
+    for t, label in ((1.3, "1.3"), (1.8, "1.8")):
         ax.plot([0, t], [yc, yc], color=MUTED, lw=6, alpha=0.35, solid_capstyle="butt")
         ax.plot(t, yc, "|", color=INK, ms=16, mew=2)
+        ax.text(t, yc - 0.3, label, ha="center", va="center", color=INK, fontsize=8.5)
     ax.text(1.95, yc, "land-plant scenarios end (Graham et al. 2024)", va="center", color=INK, fontsize=9)
     ys = y[rows[1]]
     tams, tip, wd = (ep[k]["gyr_from_present"] for k in ("terminal_main_sequence", "rgb_tip", "white_dwarf_cooling_start"))
@@ -158,9 +159,9 @@ def clocks_figure(d4):
     ax.grid(axis="x", color=RULE, lw=0.6)
     ax.set_axisbelow(True)
     fig.text(0.01, 0.01, "Bars: 16th-84th percentiles; markers: medians. Solar epochs: native MIST v2.5 track "
-             "interpolated to the MIST2 solar calibration; meteoritic present-Sun anchor. "
+             "interpolated to the MIST2 solar calibration;\nmeteoritic present-Sun anchor. "
              "Prabhu's Deep Space Labs, our computation.", color=MUTED, fontsize=7.5)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     return fig
 
 
@@ -178,8 +179,10 @@ def attribution_figure(d3):
         ax.text(max(v, ci[1]) + 0.8, yv, f"{v:+.1f} pp", va="center", color=INK, fontsize=10)
     ax.barh(0, total["pp"], color=GOLD, height=0.5)
     ax.plot(total["ci"], [0, 0], color=INK, lw=1.4)
-    ax.text(total["pp"] + 0.8, 0, f"{total['pp']:+.1f} pp total (Sawala to Wu)", va="center", color=INK, fontsize=10)
-    ax.set_yticks(ypos + [0], labels + ["Total change"], color=INK)
+    ax.text(max(total["pp"], total["ci"][1]) + 0.8, 0, f"{total['pp']:+.1f} pp total", va="center",
+            color=INK, fontsize=10)
+    ax.set_xlim(right=max(total["ci"][1], max(ci[1] for ci in cis)) + 9)
+    ax.set_yticks(ypos + [0], labels + ["Total, Sawala to Wu"], color=INK)
     ax.axvline(0, color=MUTED, lw=0.8)
     ax.set_xlabel("Change in merger-flag fraction, percentage points (model, 10,000 matched draws)", color=INK)
     ax.set_title("What separates the 52% and 90% forecasts: order-averaged attribution", loc="left", color=INK)

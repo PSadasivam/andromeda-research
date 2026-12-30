@@ -1,0 +1,210 @@
+{
+  "metadata": {
+    "config": "wu2026",
+    "config_source": "Wu et al. (2026), arXiv:2603.22863v1, Table 1",
+    "parameters": {
+      "MW": {
+        "m": [
+          100.0,
+          20.0
+        ],
+        "c": [
+          10.0,
+          2.0
+        ]
+      },
+      "M31": {
+        "m": [
+          130.0,
+          40.0
+        ],
+        "c": [
+          15.0,
+          2.5
+        ],
+        "dmod": [
+          24.407,
+          0.032
+        ],
+        "pmra": [
+          45.9,
+          8.1
+        ],
+        "pmdec": [
+          -20.5,
+          6.6
+        ],
+        "vr": [
+          -301.0,
+          1.0
+        ]
+      },
+      "M33": {
+        "m": [
+          30.0,
+          10.0
+        ],
+        "c": [
+          10.0,
+          2.0
+        ],
+        "dmod": [
+          24.67,
+          0.07
+        ],
+        "pmra": [
+          30.6,
+          5.7
+        ],
+        "pmdec": [
+          19.0,
+          5.7
+        ],
+        "vr": [
+          -179.2,
+          1.8
+        ]
+      },
+      "LMC": {
+        "m": [
+          15.0,
+          5.0
+        ],
+        "c": [
+          10.0,
+          2.0
+        ],
+        "dmod": [
+          18.477,
+          0.026
+        ],
+        "pmra": [
+          1910.0,
+          20.0
+        ],
+        "pmdec": [
+          229.0,
+          47.0
+        ],
+        "vr": [
+          262.2,
+          3.4
+        ]
+      }
+    },
+    "galaxies": [
+      "MW",
+      "M31",
+      "LMC",
+      "M33"
+    ],
+    "n_samples": 1000,
+    "clip_sigma": 2.0,
+    "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+    "workers": 12,
+    "runtime_seconds": 88.7,
+    "python": "3.13.14",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "astropy": "8.0.2",
+      "colossus": "1.4.0"
+    },
+    "time_unit_gyr": 0.977792221,
+    "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+    "settings": {
+      "t_end": 10.0,
+      "dt": 0.00025,
+      "softening": 20.0,
+      "merger_threshold": 20.0,
+      "friction": "proportional",
+      "coulomb_log": "signed",
+      "satellite_threshold": 20.0,
+      "absorb_primary": false,
+      "event_radii": [
+        10.0,
+        20.0,
+        30.0
+      ]
+    }
+  },
+  "summary": {
+    "n_samples": 1000,
+    "horizon_code_units": 10.0,
+    "horizon_gyr": 9.77792221,
+    "pairs": {
+      "MW-M31": {
+        "merged": 0,
+        "fraction": 0.0,
+        "fraction_95ci": [
+          2.168404344971009e-19,
+          0.0038267585456940676
+        ],
+        "merge_time_code_units": null,
+        "merge_time_gyr": null
+      },
+      "LMC-MW": {
+        "merged": 999,
+        "fraction": 0.999,
+        "fraction_95ci": [
+          0.9943574413400738,
+          0.9998234536313233
+        ],
+        "merge_time_code_units": {
+          "median": 1.306,
+          "minus": 0.40775000000000006,
+          "plus": 0.5942899999999993,
+          "n": 999
+        },
+        "merge_time_gyr": {
+          "median": 1.276996640626,
+          "minus": 0.3986947781127501,
+          "plus": 0.5810921390180894,
+          "n": 999
+        }
+      },
+      "M33-M31": {
+        "merged": 280,
+        "fraction": 0.28,
+        "fraction_95ci": [
+          0.2530537006072725,
+          0.30863007315283286
+        ],
+        "merge_time_code_units": {
+          "median": 4.665,
+          "minus": 0.9298899999999999,
+          "plus": 2.8223399999999987,
+          "n": 280
+        },
+        "merge_time_gyr": {
+          "median": 4.561400710965,
+          "minus": 0.9092392083856895,
+          "plus": 2.759662097017139,
+          "n": 280
+        }
+      }
+    },
+    "first_pericentre_time_code_units": {
+      "median": 5.3725000000000005,
+      "minus": 0.6616400000000011,
+      "plus": 0.9252299999999991,
+      "n": 989
+    },
+    "first_pericentre_distance_kpc": {
+      "median": 25.34511367358179,
+      "minus": 14.317427486512432,
+      "plus": 28.43154782057294,
+      "n": 989
+    },
+    "m33_absorbed_before_mw_m31": 0.28,
+    "m33_absorbed_after_mw_m31": 0.0,
+    "minimum_separation_all_samples_kpc": {
+      "n_total": 1000,
+      "n_finite": 1000,
+      "n_censored_or_undefined": 0,
+      "q16": 0.011952198560959111,
+      "median": 3.058106080511407,
+      "q84": 14.320073684361056
+    }
+  }
+}

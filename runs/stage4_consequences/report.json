@@ -1,0 +1,2233 @@
+{
+  "protocol": "docs/stage3-4-protocol.md",
+  "research_commit": "4eaa63b2ce43761cd5c8b63986ab92a45acffda7",
+  "started_utc": "2026-12-30T04:46:01.275212+00:00",
+  "labels": "calculated unless marked literature-derived or illustrative",
+  "solar_clock": {
+    "archives_sha256": {
+      "MIST_v2.5_feh_p000_afe_p0_vvcrit0.0_EEPS.txz": "8ea4c859cddbaff27d457540bcb8745043c43270a5104a04e4a957ec207fb800",
+      "MIST_v2.5_feh_p025_afe_p0_vvcrit0.0_EEPS.txz": "4fac1260ea0fa191e8eeec5172e3adee4f5fd3a4fe3eb8753524fc744e0ac073"
+    },
+    "tracks": {
+      "primary_interpolated_Z0.0185": {
+        "Z_init": 0.0185,
+        "Y_init": 0.2737581396784332,
+        "anchors_yr": {
+          "meteoritic": 4567300000.0,
+          "luminosity_matched": 4609394320.621388
+        },
+        "present_sun_at_meteoritic_anchor": {
+          "log_L": -0.0015466722831760857,
+          "log_R": 4.6625203218964234e-05,
+          "Teff_K": 5770.579619199725,
+          "mass_msun": 0.9998553738981434,
+          "tolerances": {
+            "log_L": 0.02,
+            "log_R": 0.01,
+            "Teff_K": 50.0
+          },
+          "checks": {
+            "log_L": true,
+            "log_R": true,
+            "Teff_K": true
+          },
+          "passed": true
+        },
+        "epochs": {
+          "meteoritic": {
+            "luminosity_plus_10pct": {
+              "gyr_from_present": 1.0796850907416802,
+              "L_now_lsun": 0.9964449895229938
+            },
+            "terminal_main_sequence": {
+              "gyr_from_present": 6.234758051626755
+            },
+            "rgb_tip": {
+              "gyr_from_present": 7.454974639555172,
+              "radius_au": 0.7332060580852664,
+              "radius_rsun": 157.6628792207796,
+              "luminosity_lsun": 2455.247645053769,
+              "mass_msun": 0.9577063734192423
+            },
+            "maximum_radius": {
+              "gyr_from_present": 7.581015333476013,
+              "radius_au": 1.0766311175192953,
+              "phase_code": 5.0
+            },
+            "post_agb": {
+              "gyr_from_present": 7.581171803475056,
+              "mass_msun": 0.5923951375550678
+            },
+            "white_dwarf_cooling_start": {
+              "gyr_from_present": 7.581218711233292,
+              "mass_msun": 0.5431753056253538
+            },
+            "track_end": {
+              "gyr_from_present": 23.61370805452348,
+              "mass_msun": 0.5431753056253538
+            }
+          },
+          "luminosity_matched": {
+            "luminosity_plus_10pct": {
+              "gyr_from_present": 1.07623103180202,
+              "L_now_lsun": 1.0
+            },
+            "terminal_main_sequence": {
+              "gyr_from_present": 6.192663731005366
+            },
+            "rgb_tip": {
+              "gyr_from_present": 7.412880318933784,
+              "radius_au": 0.7332060580852664,
+              "radius_rsun": 157.6628792207796,
+              "luminosity_lsun": 2455.247645053769,
+              "mass_msun": 0.9577063734192423
+            },
+            "maximum_radius": {
+              "gyr_from_present": 7.538921012854625,
+              "radius_au": 1.0766311175192953,
+              "phase_code": 5.0
+            },
+            "post_agb": {
+              "gyr_from_present": 7.539077482853667,
+              "mass_msun": 0.5923951375550678
+            },
+            "white_dwarf_cooling_start": {
+              "gyr_from_present": 7.539124390611903,
+              "mass_msun": 0.5431753056253538
+            },
+            "track_end": {
+              "gyr_from_present": 23.571613733902097,
+              "mass_msun": 0.5431753056253538
+            }
+          }
+        },
+        "planets_adiabatic": {
+          "meteoritic": {
+            "Mercury": {
+              "a_initial_au": 0.387098,
+              "a_final_adiabatic_au": 0.7125545132793267,
+              "max_radius_over_orbit": 2.1755471610829553,
+              "at_gyr_from_present": 7.581015333476013,
+              "orbit_au_at_that_time": 0.4948783169487184,
+              "stellar_radius_au_at_that_time": 1.0766311175192953,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Venus": {
+              "a_initial_au": 0.723332,
+              "a_final_adiabatic_au": 1.3314806100764198,
+              "max_radius_over_orbit": 1.1642647566551594,
+              "at_gyr_from_present": 7.581015333476013,
+              "orbit_au_at_that_time": 0.9247304888042573,
+              "stellar_radius_au_at_that_time": 1.0766311175192953,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Earth": {
+              "a_initial_au": 1.000001,
+              "a_final_adiabatic_au": 1.8407618376582673,
+              "max_radius_over_orbit": 0.842149112811777,
+              "at_gyr_from_present": 7.581015333476013,
+              "orbit_au_at_that_time": 1.2784328821823812,
+              "stellar_radius_au_at_that_time": 1.0766311175192953,
+              "radius_exceeds_adiabatic_orbit": false
+            },
+            "Mars": {
+              "a_initial_au": 1.523679,
+              "a_final_adiabatic_au": 2.80472735131396,
+              "max_radius_over_orbit": 0.5527082508591965,
+              "at_gyr_from_present": 7.581015333476013,
+              "orbit_au_at_that_time": 1.947919387571381,
+              "stellar_radius_au_at_that_time": 1.0766311175192953,
+              "radius_exceeds_adiabatic_orbit": false
+            }
+          },
+          "luminosity_matched": {
+            "Mercury": {
+              "a_initial_au": 0.387098,
+              "a_final_adiabatic_au": 0.7125533252633449,
+              "max_radius_over_orbit": 2.175550788298919,
+              "at_gyr_from_present": 7.538921012854625,
+              "orbit_au_at_that_time": 0.4948774918562678,
+              "stellar_radius_au_at_that_time": 1.0766311175192953,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Venus": {
+              "a_initial_au": 0.723332,
+              "a_final_adiabatic_au": 1.3314783901476779,
+              "max_radius_over_orbit": 1.164266697794284,
+              "at_gyr_from_present": 7.538921012854625,
+              "orbit_au_at_that_time": 0.9247289470350606,
+              "stellar_radius_au_at_that_time": 1.0766311175192953,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Earth": {
+              "a_initial_au": 1.000001,
+              "a_final_adiabatic_au": 1.8407587686236304,
+              "max_radius_over_orbit": 0.8421505168984181,
+              "at_gyr_from_present": 7.538921012854625,
+              "orbit_au_at_that_time": 1.2784307506981685,
+              "stellar_radius_au_at_that_time": 1.0766311175192953,
+              "radius_exceeds_adiabatic_orbit": false
+            },
+            "Mars": {
+              "a_initial_au": 1.523679,
+              "a_final_adiabatic_au": 2.8047226750950096,
+              "max_radius_over_orbit": 0.5527091723709094,
+              "at_gyr_from_present": 7.538921012854625,
+              "orbit_au_at_that_time": 1.947916139876895,
+              "stellar_radius_au_at_that_time": 1.0766311175192953,
+              "radius_exceeds_adiabatic_orbit": false
+            }
+          }
+        },
+        "interpolation_weight_toward_p025": 0.22901587274392204
+      },
+      "grid_feh_p000": {
+        "Z_init": 0.0163577,
+        "Y_init": 0.2703,
+        "anchors_yr": {
+          "meteoritic": 4567300000.0,
+          "luminosity_matched": 3824316344.4940324
+        },
+        "present_sun_at_meteoritic_anchor": {
+          "log_L": 0.028075197287035846,
+          "log_R": 0.005408392126108125,
+          "Teff_K": 5833.699057918926,
+          "mass_msun": 0.9998452049581259,
+          "tolerances": {
+            "log_L": 0.02,
+            "log_R": 0.01,
+            "Teff_K": 50.0
+          },
+          "checks": {
+            "log_L": false,
+            "log_R": true,
+            "Teff_K": false
+          },
+          "passed": false
+        },
+        "epochs": {
+          "meteoritic": {
+            "luminosity_plus_10pct": {
+              "gyr_from_present": 1.014374892256219,
+              "L_now_lsun": 1.0667808163671018
+            },
+            "terminal_main_sequence": {
+              "gyr_from_present": 5.7759422263386515
+            },
+            "rgb_tip": {
+              "gyr_from_present": 6.9765107249514635,
+              "radius_au": 0.7147674537890903,
+              "radius_rsun": 153.69798639141663,
+              "luminosity_lsun": 2449.3771218410848,
+              "mass_msun": 0.9581211685888692
+            },
+            "maximum_radius": {
+              "gyr_from_present": 7.1009091026332305,
+              "radius_au": 1.2539802075922517,
+              "phase_code": 5.0
+            },
+            "post_agb": {
+              "gyr_from_present": 7.1010516642094785,
+              "mass_msun": 0.5926891832640988
+            },
+            "white_dwarf_cooling_start": {
+              "gyr_from_present": 7.101110047860075,
+              "mass_msun": 0.5437964844886305
+            },
+            "track_end": {
+              "gyr_from_present": 23.107031742254897,
+              "mass_msun": 0.5437964844886305
+            }
+          },
+          "luminosity_matched": {
+            "luminosity_plus_10pct": {
+              "gyr_from_present": 1.079950044826547,
+              "L_now_lsun": 1.0
+            },
+            "terminal_main_sequence": {
+              "gyr_from_present": 6.51892588184462
+            },
+            "rgb_tip": {
+              "gyr_from_present": 7.719494380457432,
+              "radius_au": 0.7147674537890903,
+              "radius_rsun": 153.69798639141663,
+              "luminosity_lsun": 2449.3771218410848,
+              "mass_msun": 0.9581211685888692
+            },
+            "maximum_radius": {
+              "gyr_from_present": 7.843892758139198,
+              "radius_au": 1.2539802075922517,
+              "phase_code": 5.0
+            },
+            "post_agb": {
+              "gyr_from_present": 7.844035319715447,
+              "mass_msun": 0.5926891832640988
+            },
+            "white_dwarf_cooling_start": {
+              "gyr_from_present": 7.844093703366043,
+              "mass_msun": 0.5437964844886305
+            },
+            "track_end": {
+              "gyr_from_present": 23.850015397760863,
+              "mass_msun": 0.5437964844886305
+            }
+          }
+        },
+        "planets_adiabatic": {
+          "meteoritic": {
+            "Mercury": {
+              "a_initial_au": 0.387098,
+              "a_final_adiabatic_au": 0.7117333233826242,
+              "max_radius_over_orbit": 2.4917166417195906,
+              "at_gyr_from_present": 7.100674964338505,
+              "orbit_au_at_that_time": 0.43216546958686947,
+              "stellar_radius_au_at_that_time": 1.0768338925461642,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Venus": {
+              "a_initial_au": 0.723332,
+              "a_final_adiabatic_au": 1.329946133198829,
+              "max_radius_over_orbit": 1.33346586156339,
+              "at_gyr_from_present": 7.100674964338505,
+              "orbit_au_at_that_time": 0.8075451525123082,
+              "stellar_radius_au_at_that_time": 1.0768338925461642,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Earth": {
+              "a_initial_au": 1.000001,
+              "a_final_adiabatic_au": 1.8386404350214867,
+              "max_radius_over_orbit": 0.964537564038806,
+              "at_gyr_from_present": 7.100674964338505,
+              "orbit_au_at_that_time": 1.1164250441809027,
+              "stellar_radius_au_at_that_time": 1.0768338925461642,
+              "radius_exceeds_adiabatic_orbit": false
+            },
+            "Mars": {
+              "a_initial_au": 1.523679,
+              "a_final_adiabatic_au": 2.801495017898086,
+              "max_radius_over_orbit": 0.6330326325796772,
+              "at_gyr_from_present": 7.100674964338505,
+              "orbit_au_at_that_time": 1.7010716938208197,
+              "stellar_radius_au_at_that_time": 1.0768338925461642,
+              "radius_exceeds_adiabatic_orbit": false
+            }
+          },
+          "luminosity_matched": {
+            "Mercury": {
+              "a_initial_au": 0.387098,
+              "a_final_adiabatic_au": 0.7117550035446552,
+              "max_radius_over_orbit": 2.491640743664419,
+              "at_gyr_from_present": 7.843658619844473,
+              "orbit_au_at_that_time": 0.4321786338115826,
+              "stellar_radius_au_at_that_time": 1.0768338925461642,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Venus": {
+              "a_initial_au": 0.723332,
+              "a_final_adiabatic_au": 1.329986644787528,
+              "max_radius_over_orbit": 1.3334252439972365,
+              "at_gyr_from_present": 7.843658619844473,
+              "orbit_au_at_that_time": 0.8075697512056371,
+              "stellar_radius_au_at_that_time": 1.0768338925461642,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Earth": {
+              "a_initial_au": 1.000001,
+              "a_final_adiabatic_au": 1.8386964419853853,
+              "max_radius_over_orbit": 0.964508184082825,
+              "at_gyr_from_present": 7.843658619844473,
+              "orbit_au_at_that_time": 1.1164590516877289,
+              "stellar_radius_au_at_that_time": 1.0768338925461642,
+              "radius_exceeds_adiabatic_orbit": false
+            },
+            "Mars": {
+              "a_initial_au": 1.523679,
+              "a_final_adiabatic_au": 2.8015803544474958,
+              "max_radius_over_orbit": 0.6330133503126374,
+              "at_gyr_from_present": 7.843658619844473,
+              "orbit_au_at_that_time": 1.701123510292997,
+              "stellar_radius_au_at_that_time": 1.0768338925461642,
+              "radius_exceeds_adiabatic_orbit": false
+            }
+          }
+        }
+      },
+      "grid_feh_p025": {
+        "Z_init": 0.0279969,
+        "Y_init": 0.2854,
+        "anchors_yr": {
+          "meteoritic": 4567300000.0,
+          "luminosity_matched": 7436497489.679059
+        },
+        "present_sun_at_meteoritic_anchor": {
+          "log_L": -0.09724337327104872,
+          "log_R": -0.015723214782938,
+          "Teff_K": 5561.349415019818,
+          "mass_msun": 0.9998835773207414,
+          "tolerances": {
+            "log_L": 0.02,
+            "log_R": 0.01,
+            "Teff_K": 50.0
+          },
+          "checks": {
+            "log_L": false,
+            "log_R": false,
+            "Teff_K": false
+          },
+          "passed": false
+        },
+        "epochs": {
+          "meteoritic": {
+            "luminosity_plus_10pct": {
+              "gyr_from_present": 1.2913139144089594,
+              "L_now_lsun": 0.7993861633199718
+            },
+            "terminal_main_sequence": {
+              "gyr_from_present": 7.779365918290066
+            },
+            "rgb_tip": {
+              "gyr_from_present": 9.065727986930115,
+              "radius_au": 0.7988475995806706,
+              "radius_rsun": 171.77792139007406,
+              "luminosity_lsun": 2475.114427999899,
+              "mass_msun": 0.9563099615111359
+            },
+            "maximum_radius": {
+              "gyr_from_present": 9.197401846319737,
+              "radius_au": 1.259736668077401,
+              "phase_code": 5.0
+            },
+            "post_agb": {
+              "gyr_from_present": 9.197500847024118,
+              "mass_msun": 0.5914052298616206
+            },
+            "white_dwarf_cooling_start": {
+              "gyr_from_present": 9.197509121080895,
+              "mass_msun": 0.5410841010375005
+            },
+            "track_end": {
+              "gyr_from_present": 25.319438708627615,
+              "mass_msun": 0.5410841010375005
+            }
+          },
+          "luminosity_matched": {
+            "luminosity_plus_10pct": {
+              "gyr_from_present": 1.0728464638391961,
+              "L_now_lsun": 1.0
+            },
+            "terminal_main_sequence": {
+              "gyr_from_present": 4.910168428611007
+            },
+            "rgb_tip": {
+              "gyr_from_present": 6.1965304972510555,
+              "radius_au": 0.7988475995806706,
+              "radius_rsun": 171.77792139007406,
+              "luminosity_lsun": 2475.114427999899,
+              "mass_msun": 0.9563099615111359
+            },
+            "maximum_radius": {
+              "gyr_from_present": 6.328204356640677,
+              "radius_au": 1.259736668077401,
+              "phase_code": 5.0
+            },
+            "post_agb": {
+              "gyr_from_present": 6.328303357345059,
+              "mass_msun": 0.5914052298616206
+            },
+            "white_dwarf_cooling_start": {
+              "gyr_from_present": 6.328311631401835,
+              "mass_msun": 0.5410841010375005
+            },
+            "track_end": {
+              "gyr_from_present": 22.45024121894856,
+              "mass_msun": 0.5410841010375005
+            }
+          }
+        },
+        "planets_adiabatic": {
+          "meteoritic": {
+            "Mercury": {
+              "a_initial_au": 0.387098,
+              "a_final_adiabatic_au": 0.7153286009911409,
+              "max_radius_over_orbit": 2.4995481700964675,
+              "at_gyr_from_present": 9.197401846319737,
+              "orbit_au_at_that_time": 0.5039857535647263,
+              "stellar_radius_au_at_that_time": 1.259736668077401,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Venus": {
+              "a_initial_au": 0.723332,
+              "a_final_adiabatic_au": 1.336664275227782,
+              "max_radius_over_orbit": 1.3376569784663233,
+              "at_gyr_from_present": 9.197401846319737,
+              "orbit_au_at_that_time": 0.9417486607977323,
+              "stellar_radius_au_at_that_time": 1.259736668077401,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Earth": {
+              "a_initial_au": 1.000001,
+              "a_final_adiabatic_au": 1.847928215386651,
+              "max_radius_over_orbit": 0.9675691299788726,
+              "at_gyr_from_present": 9.197401846319737,
+              "orbit_au_at_that_time": 1.3019603757975495,
+              "stellar_radius_au_at_that_time": 1.259736668077401,
+              "radius_exceeds_adiabatic_orbit": false
+            },
+            "Mars": {
+              "a_initial_au": 1.523679,
+              "a_final_adiabatic_au": 2.8156465996455173,
+              "max_radius_over_orbit": 0.6350222701422036,
+              "at_gyr_from_present": 9.197401846319737,
+              "orbit_au_at_that_time": 1.9837676996671347,
+              "stellar_radius_au_at_that_time": 1.259736668077401,
+              "radius_exceeds_adiabatic_orbit": false
+            }
+          },
+          "luminosity_matched": {
+            "Mercury": {
+              "a_initial_au": 0.387098,
+              "a_final_adiabatic_au": 0.7152551955114613,
+              "max_radius_over_orbit": 2.499804694667781,
+              "at_gyr_from_present": 6.328204356640677,
+              "orbit_au_at_that_time": 0.5039340356326586,
+              "stellar_radius_au_at_that_time": 1.259736668077401,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Venus": {
+              "a_initial_au": 0.723332,
+              "a_final_adiabatic_au": 1.3365271096200348,
+              "max_radius_over_orbit": 1.3377942600306758,
+              "at_gyr_from_present": 6.328204356640677,
+              "orbit_au_at_that_time": 0.9416520205793938,
+              "stellar_radius_au_at_that_time": 1.259736668077401,
+              "radius_exceeds_adiabatic_orbit": true
+            },
+            "Earth": {
+              "a_initial_au": 1.000001,
+              "a_final_adiabatic_au": 1.8477385849750108,
+              "max_radius_over_orbit": 0.9676684300280788,
+              "at_gyr_from_present": 6.328204356640677,
+              "orbit_au_at_that_time": 1.3018267714291838,
+              "stellar_radius_au_at_that_time": 1.259736668077401,
+              "radius_exceeds_adiabatic_orbit": false
+            },
+            "Mars": {
+              "a_initial_au": 1.523679,
+              "a_final_adiabatic_au": 2.8153576640584754,
+              "max_radius_over_orbit": 0.6350874414469904,
+              "at_gyr_from_present": 6.328204356640677,
+              "orbit_au_at_that_time": 1.9835641297003177,
+              "stellar_radius_au_at_that_time": 1.259736668077401,
+              "radius_exceeds_adiabatic_orbit": false
+            }
+          }
+        }
+      }
+    },
+    "citation": "Dotter (2016) ApJS 222 8; Choi et al. (2016) ApJ 823 102; Dotter et al. (2026) ApJS (arXiv:2602.22012); Bauer et al. (2025) ApJS",
+    "license_note": "MIST website: (c) MIST, all rights reserved. Files kept local; derived values only.",
+    "primary_anchor": "meteoritic"
+  },
+  "galactic_clock": {
+    "frozen_pre_dr4_wu2026": {
+      "source": "runs/wu2026_fiducial_n10000 (tag pre-dr4-forecast-v1 configuration)",
+      "first_pericentre_time_gyr": {
+        "n_total": 10000,
+        "n_finite": 9952,
+        "q2.5": 4.231884732488,
+        "q16": 4.63473512754,
+        "q50": 5.222388252361,
+        "q84": 6.19920268114,
+        "q97.5": 8.023469627859702
+      },
+      "first_pericentre_distance_kpc": {
+        "n_total": 10000,
+        "n_finite": 9952,
+        "q2.5": 20.0,
+        "q16": 20.0,
+        "q50": 26.184876336808294,
+        "q84": 53.025025186273595,
+        "q97.5": 104.7107320058734
+      },
+      "merger_fraction": 0.901,
+      "merge_time_gyr_conditional": {
+        "n_total": 10000,
+        "n_finite": 9010,
+        "q2.5": 4.2876188890849996,
+        "q16": 4.888961105,
+        "q50": 6.382049826467,
+        "q84": 7.62830467966476,
+        "q97.5": 8.987646092182274
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_total": 10000,
+        "n_finite": 9995,
+        "q2.5": 0.63639606703785,
+        "q16": 0.886857544447,
+        "q50": 1.245707289554,
+        "q84": 1.841182752143,
+        "q97.5": 2.7625563619912996
+      }
+    },
+    "dr4_m31_only_primary": {
+      "source": "runs/dr4_m31_only_n10000/primary (approved retrospective convention)",
+      "merger_flags": 0,
+      "n": 10000,
+      "minimum_separation_kpc": {
+        "n_total": 10000,
+        "n_finite": 10000,
+        "q2.5": 519.9293556476862,
+        "q16": 642.6215233885493,
+        "q50": 696.7588480962563,
+        "q84": 723.655047664006,
+        "q97.5": 740.9686530763722
+      },
+      "caveat": "Wempe & Laporte (arXiv:2612.35499v1) report MW foreground contamination of the DR4 M31 proper motion; their foreground-corrected fit implies a nearly radial orbit. Not yet reviewed."
+    },
+    "lmc_literature": {
+      "source": "Cautun et al. (2019), arXiv:1809.09116v3 abstract",
+      "merge_time_gyr": "2.4 (+1.2/-0.8), 68% confidence; different model and definition"
+    },
+    "horizon_gyr": 9.77792221
+  },
+  "encounter_phase_fractions": {
+    "meteoritic": {
+      "first_pericentre_before_luminosity_plus_10pct": 0.0003,
+      "first_pericentre_before_terminal_main_sequence": 0.8428,
+      "first_pericentre_before_rgb_tip": 0.9501,
+      "merger_before_luminosity_plus_10pct": 0.0,
+      "merger_before_terminal_main_sequence": 0.4114,
+      "merger_before_rgb_tip": 0.7264,
+      "denominator": "all 10,000 frozen-ensemble draws; censored draws count as not before"
+    },
+    "luminosity_matched": {
+      "first_pericentre_before_luminosity_plus_10pct": 0.0003,
+      "first_pericentre_before_terminal_main_sequence": 0.834,
+      "first_pericentre_before_rgb_tip": 0.9486,
+      "merger_before_luminosity_plus_10pct": 0.0,
+      "merger_before_terminal_main_sequence": 0.3991,
+      "merger_before_rgb_tip": 0.7184,
+      "denominator": "all 10,000 frozen-ensemble draws; censored draws count as not before"
+    }
+  },
+  "climate_clock_literature": {
+    "source": "Graham et al. (2024), arXiv:2409.10714v1, sections II.4-II.5 and III",
+    "scenarios_gyr": {
+      "CK92_weathering_land_plants": 1.3,
+      "KT17_weathering_land_plants": 1.8
+    },
+    "boundary": "Land-plant survival scenarios; not an all-life or human-habitability deadline."
+  },
+  "reader_question_tides": {
+    "assumptions": "M31 as a point mass of 1.3e12 Msun (Wu prior mean); maximal tidal geometry; inside overlapping halos this overstates the tide (upper bound).",
+    "mw_tide_on_earth_sun_over_sun_gravity": 2.187893167117636e-17,
+    "rows": {
+      "now_heliocentric": {
+        "distance_kpc": 761.0268859134479,
+        "m31_tide_on_sun_over_mw_centripetal": 3.072358119734446e-05,
+        "m31_tide_on_earth_sun_over_sun_gravity": 6.721991337105382e-22,
+        "m31_tide_on_earth_sun_over_mw_tide": 3.072358119734446e-05
+      },
+      "first_pericentre_q16": {
+        "distance_kpc": 20.0,
+        "m31_tide_on_sun_over_mw_centripetal": 1.6927072311273401,
+        "m31_tide_on_earth_sun_over_sun_gravity": 3.70346258491412e-17,
+        "m31_tide_on_earth_sun_over_mw_tide": 1.69270723112734
+      },
+      "first_pericentre_q50": {
+        "distance_kpc": 26.184876336808294,
+        "m31_tide_on_sun_over_mw_centripetal": 0.754258572564062,
+        "m31_tide_on_earth_sun_over_sun_gravity": 1.6502371771528127e-17,
+        "m31_tide_on_earth_sun_over_mw_tide": 0.7542585725640619
+      },
+      "first_pericentre_q84": {
+        "distance_kpc": 53.025025186273595,
+        "m31_tide_on_sun_over_mw_centripetal": 0.0908299732019268,
+        "m31_tide_on_earth_sun_over_sun_gravity": 1.9872627773797364e-18,
+        "m31_tide_on_earth_sun_over_mw_tide": 0.09082997320192679
+      }
+    }
+  },
+  "stellar_encounters": {
+    "formula": "P = 1 - exp(-N pi b^2 [1 + 2G(M_sun + m)/(b v^2)]), one face-on crossing of the M31 disk",
+    "inputs": {
+      "stellar_mass": "Tamm et al. (2012) abstract",
+      "disk_fraction": 0.56,
+      "scale_length_kpc": "Courteau et al. (2011) abstract, 5.3 +/- 0.5",
+      "mean_stellar_mass": "assumption 0.3-0.6 Msun",
+      "speed": "assumption 200-900 km/s",
+      "inclination": "face-on; an inclined crossing multiplies N by 1/cos(i)"
+    },
+    "summary_by_impact_parameter": {
+      "physical_contact_2Rsun": {
+        "min": 6.294241346253432e-13,
+        "max": 7.296170386502548e-11
+      },
+      "1_AU": {
+        "min": 5.303165979077405e-09,
+        "max": 1.2390059810263278e-07
+      },
+      "100_AU": {
+        "min": 5.2846904813093694e-05,
+        "max": 0.0011714449535372433
+      },
+      "1000_AU": {
+        "min": 0.005270724168068124,
+        "max": 0.11055034102049617
+      }
+    },
+    "grid": [
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 7.199722594910035,
+        "probability": 4.864113591060847e-11
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.057663213909353,
+        "probability": 8.260040044079507e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.0005766321390934,
+        "probability": 0.0007811158577177582
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.0000576632139093,
+        "probability": 0.0751295254715652
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.9919556151856057,
+        "probability": 1.3457599585343182e-11
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.0092261142254966,
+        "probability": 7.88176049159159e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.000092261142255,
+        "probability": 0.0007807378735434289
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.0000092261142255,
+        "probability": 0.07512602686877344
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.3061591404893844,
+        "probability": 8.824376694681028e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.0028475661189804,
+        "probability": 7.831945900210834e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.00002847566119,
+        "probability": 0.0007806880978390358
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 1057.6334179596702,
+        "focusing": 1.000002847566119,
+        "probability": 0.075125566146432
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 8.630427809120045,
+        "probability": 2.915347129700342e-11
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.070970109426896,
+        "probability": 4.181981586349422e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.000709701094269,
+        "probability": 0.0003906861675902013
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.0000709701094268,
+        "probability": 0.03829863607451454
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 2.220868449459207,
+        "probability": 7.502064327333952e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.0113552175083034,
+        "probability": 3.9491941601099166e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.000113552175083,
+        "probability": 0.00039045347107424436
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.0000113552175083,
+        "probability": 0.03829639735196459
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.3768112498330887,
+        "probability": 4.650850240758186e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.003504696761822,
+        "probability": 3.918539025749931e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.0000350469676182,
+        "probability": 0.0003904228279076129
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 528.8167089798351,
+        "focusing": 1.000003504696762,
+        "probability": 0.03829610254037628
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 7.199722594910035,
+        "probability": 1.7894073897013915e-11
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.057663213909353,
+        "probability": 3.038698994800127e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.0005766321390934,
+        "probability": 0.0002874274378673175
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.0000576632139093,
+        "probability": 0.02832312718656538
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.9919556151856057,
+        "probability": 4.950774214986141e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.0092261142254966,
+        "probability": 2.8995377173245836e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.000092261142255,
+        "probability": 0.0002872883165748005
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.0000092261142255,
+        "probability": 0.02832177498763522
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.3061591404893844,
+        "probability": 3.24630676713461e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.0028475661189804,
+        "probability": 2.881211952375102e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.00002847566119,
+        "probability": 0.0002872699960739318
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 389.08159076324597,
+        "focusing": 1.000002847566119,
+        "probability": 0.028321596920146175
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 8.630427809120045,
+        "probability": 1.0724962729048124e-11
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.070970109426896,
+        "probability": 1.5384650693102774e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.000709701094269,
+        "probability": 0.0001437431600476474
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.0000709701094268,
+        "probability": 0.014263472660903399
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 2.220868449459207,
+        "probability": 2.7598552323783707e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.0113552175083034,
+        "probability": 1.4528273588327099e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.000113552175083,
+        "probability": 0.00014365753464205794
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.0000113552175083,
+        "probability": 0.014262628498335959
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.3768112498330887,
+        "probability": 1.7109521875447049e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.003504696761822,
+        "probability": 1.4415499648548907e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.0000350469676182,
+        "probability": 0.00014364625886793594
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 194.54079538162298,
+        "focusing": 1.000003504696762,
+        "probability": 0.014262517332841111
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 7.199722594910035,
+        "probability": 6.582861905551204e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.057663213909353,
+        "probability": 1.1178748988314997e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.0005766321390934,
+        "probability": 0.00010574825248571864
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.0000576632139093,
+        "probability": 0.010514234201579938
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.9919556151856057,
+        "probability": 1.821288051577938e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.0092261142254966,
+        "probability": 1.0666803248802522e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.000092261142255,
+        "probability": 0.0001056970633236347
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.0000092261142255,
+        "probability": 0.010513727638422631
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.3061591404893844,
+        "probability": 1.1942495193657774e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.0028475661189804,
+        "probability": 1.0599386525884229e-08
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.00002847566119,
+        "probability": 0.00010569032236382345
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 143.13511818007876,
+        "focusing": 1.000002847566119,
+        "probability": 0.010513660930497817
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 8.630427809120045,
+        "probability": 3.945493295360146e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.070970109426896,
+        "probability": 5.6596967271166365e-09
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.000709701094269,
+        "probability": 5.2882556003302846e-05
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.0000709701094268,
+        "probability": 0.0052710788195796535
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 2.220868449459207,
+        "probability": 1.0152940006023219e-12
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.0113552175083034,
+        "probability": 5.344653193401233e-09
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.000113552175083,
+        "probability": 5.2851053315292474e-05
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.0000113552175083,
+        "probability": 0.005270765436614147
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.3768112498330887,
+        "probability": 6.294241346253432e-13
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.003504696761822,
+        "probability": 5.303165979077405e-09
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.0000350469676182,
+        "probability": 5.2846904813093694e-05
+      },
+      {
+        "stellar_mass_msun": 100000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 71.56755909003938,
+        "focusing": 1.000003504696762,
+        "probability": 0.005270724168068124
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 7.199722594910035,
+        "probability": 7.296170386502548e-11
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.057663213909353,
+        "probability": 1.2390059810263278e-07
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.0005766321390934,
+        "probability": 0.0011714449535372433
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.0000576632139093,
+        "probability": 0.11055034102049617
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.9919556151856057,
+        "probability": 2.018639937794686e-11
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.0092261142254966,
+        "probability": 1.1822640504429326e-07
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.000092261142255,
+        "probability": 0.0011708781987024846
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.0000092261142255,
+        "probability": 0.11054529409648586
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.3061591404893844,
+        "probability": 1.3236565041992338e-11
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.0028475661189804,
+        "probability": 1.1747918620293587e-07
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.00002847566119,
+        "probability": 0.00117080356429699
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 1586.4501269395053,
+        "focusing": 1.000002847566119,
+        "probability": 0.11054462947884443
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 8.630427809120045,
+        "probability": 4.37302069451864e-11
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.070970109426896,
+        "probability": 6.272972313940497e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.000709701094269,
+        "probability": 0.0005859720092771354
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.0000709701094268,
+        "probability": 0.056894347134461856
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 2.220868449459207,
+        "probability": 1.1253096490979822e-11
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.0113552175083034,
+        "probability": 5.923791181679371e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.000113552175083,
+        "probability": 0.000585623032673034
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.0000113552175083,
+        "probability": 0.05689105398151441
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.3768112498330887,
+        "probability": 6.976275361129168e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.003504696761822,
+        "probability": 5.8778084810438416e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.0000350469676182,
+        "probability": 0.0005855770768971587
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 0.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 793.2250634697526,
+        "focusing": 1.000003504696762,
+        "probability": 0.056890620314425794
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 7.199722594910035,
+        "probability": 2.6841110845400802e-11
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.057663213909353,
+        "probability": 4.558048457573847e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.0005766321390934,
+        "probability": 0.00043111017486719636
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.0000576632139093,
+        "probability": 0.04218243060499092
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.9919556151856057,
+        "probability": 7.426161322470023e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.0092261142254966,
+        "probability": 4.3493065444594295e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.000092261142255,
+        "probability": 0.0004309015229137748
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.0000092261142255,
+        "probability": 0.04218043123609662
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.3061591404893844,
+        "probability": 4.869460150697963e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.0028475661189804,
+        "probability": 4.321817897432469e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.00002847566119,
+        "probability": 0.00043087404611007884
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 583.622386144869,
+        "focusing": 1.000002847566119,
+        "probability": 0.04218016794440859
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 8.630427809120045,
+        "probability": 1.608744409352905e-11
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.070970109426896,
+        "probability": 2.3076975950896353e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.000709701094269,
+        "probability": 0.00021560699159981124
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.0000709701094268,
+        "probability": 0.021318734153671914
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 2.220868449459207,
+        "probability": 4.1397828485647e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.0113552175083034,
+        "probability": 2.1792410303339124e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.000113552175083,
+        "probability": 0.00021547856272005898
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.0000113552175083,
+        "probability": 0.021317476972502233
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.3768112498330887,
+        "probability": 2.5664282813159596e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.003504696761822,
+        "probability": 2.1623249394895877e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.0000350469676182,
+        "probability": 0.00021546165027375944
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 1.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 291.8111930724345,
+        "focusing": 1.000003504696762,
+        "probability": 0.021317311417659968
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 7.199722594910035,
+        "probability": 9.874292858310555e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.057663213909353,
+        "probability": 1.6768123435610835e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.0005766321390934,
+        "probability": 0.00015861818514482668
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.0000576632139093,
+        "probability": 0.01572982244789624
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.9919556151856057,
+        "probability": 2.731932077365663e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.0092261142254966,
+        "probability": 1.6000204830536024e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.000092261142255,
+        "probability": 0.00015854140546069873
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.0000092261142255,
+        "probability": 0.01572906660821188
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.3061591404893844,
+        "probability": 1.7913742790481308e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.0028475661189804,
+        "probability": 1.589907974669622e-08
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.00002847566119,
+        "probability": 0.00015853129455535372
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.3,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 214.70267727011813,
+        "focusing": 1.000002847566119,
+        "probability": 0.0157289670737246
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 8.630427809120045,
+        "probability": 5.9182399430343815e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.070970109426896,
+        "probability": 8.489545078662892e-09
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.000709701094269,
+        "probability": 7.932278528393743e-05
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 200.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.0000709701094268,
+        "probability": 0.007896189955939915
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 2.220868449459207,
+        "probability": 1.522941000903096e-12
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.0113552175083034,
+        "probability": 8.016979779389855e-09
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.000113552175083,
+        "probability": 7.927553250102323e-05
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 500.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.0000113552175083,
+        "probability": 0.007895721121991363
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "physical_contact_2Rsun",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.3768112498330887,
+        "probability": 9.441362019378662e-13
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.003504696761822,
+        "probability": 7.954748958069768e-09
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "100_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.0000350469676182,
+        "probability": 7.926930991216031e-05
+      },
+      {
+        "stellar_mass_msun": 150000000000.0,
+        "radius_scale_lengths": 2.0,
+        "mean_star_msun": 0.6,
+        "v_kms": 900.0,
+        "impact": "1000_AU",
+        "column_stars_per_pc2": 107.35133863505907,
+        "focusing": 1.000003504696762,
+        "probability": 0.007895659382524841
+      }
+    ]
+  },
+  "angular_size": {
+    "radius_kpc": 22.0,
+    "radius_source": "illustrative: Courteau et al. (2011) mapped M31 to 22 kpc along the major axis",
+    "geometry": "2 arctan(R/D), face-on disk, D = MW-M31 center separation (Sun offset ignored)",
+    "frozen_pre_dr4_wu2026": {
+      "n_tracks": 200,
+      "angular_diameter_deg": {
+        "0_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 3.258616671502298,
+          "q50": 3.300561730921726,
+          "q84": 3.339267588478147
+        },
+        "1_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 3.573350050415937,
+          "q50": 3.673041955794017,
+          "q84": 3.7693988178757705
+        },
+        "2_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 3.869951855700809,
+          "q50": 4.088896348246045,
+          "q84": 4.3435531456800724
+        },
+        "3_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 4.413562448045209,
+          "q50": 4.920448989033433,
+          "q84": 5.678106043410586
+        },
+        "4_gyr": {
+          "n_total": 200,
+          "n_finite": 199,
+          "q16": 5.469456892493276,
+          "q50": 6.931475524733716,
+          "q84": 10.589950792631386
+        },
+        "5_gyr": {
+          "n_total": 200,
+          "n_finite": 166,
+          "q16": 7.659892807351594,
+          "q50": 12.214429534790167,
+          "q84": 26.2750525445972
+        }
+      },
+      "first_time_reaching_90deg_gyr": {
+        "n_total": 200,
+        "n_finite": 75,
+        "q16": 5.1580495242192,
+        "q50": 6.815211780369999,
+        "q84": 8.1008129925408
+      }
+    },
+    "dr4_m31_only_primary": {
+      "n_tracks": 200,
+      "angular_diameter_deg": {
+        "0_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 3.258616671502298,
+          "q50": 3.300561730921726,
+          "q84": 3.339267588478147
+        },
+        "1_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 3.466136719713923,
+          "q50": 3.560496409093839,
+          "q84": 3.6515986691056117
+        },
+        "2_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 3.352630587462883,
+          "q50": 3.5819456798353317,
+          "q84": 3.9195406056324598
+        },
+        "3_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 3.0266046078102873,
+          "q50": 3.429753154929223,
+          "q84": 4.004833236548165
+        },
+        "4_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 2.6590083901323434,
+          "q50": 3.1645760812958503,
+          "q84": 3.9005551356981543
+        },
+        "5_gyr": {
+          "n_total": 200,
+          "n_finite": 200,
+          "q16": 2.3161954750249962,
+          "q50": 2.834199017503865,
+          "q84": 3.7155377136268593
+        }
+      },
+      "first_time_reaching_90deg_gyr": {
+        "n_total": 200,
+        "n_finite": 0
+      }
+    }
+  },
+  "completed_utc": "2026-12-30T04:46:01.851073+00:00"
+}

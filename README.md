@@ -72,6 +72,27 @@ The first-pericenter comparison converts code time to physical Gyr, reports
 finite-subset denominators, and draws center separations on one common scale.
 Its galaxy shapes are schematic, not trajectory samples or to-scale galaxy sizes.
 
+**Stage 3 completion and Stage 4 (batch 3):** the [registered protocol](docs/stage3-4-protocol.md)
+([issue #7](https://github.com/PSadasivam/andromeda-research/issues/7)) covers integrator validation,
+the Sawala-versus-Wu factorial attribution, solar-frame sampling, event definition versus satellite
+absorption, a systematic-floor test, and literature reconciliation. Each study smoke-tests first and
+refuses existing output directories:
+
+```powershell
+python -W error::RuntimeWarning scripts\run_stage3_completion.py --study validation --smoke --workers 4
+python -W error::RuntimeWarning scripts\run_stage3_completion.py --study validation --workers 12
+# repeat for --study factorial, solar, definition, floor
+python scripts\run_stage4.py
+python scripts\plot_stage3_4.py --out-dir ..\deep_space_portal\Images
+```
+
+`run_stage4.py` needs the native MIST v2.5 nonrotating EEP archives for [Fe/H] = 0.00 and +0.25 from
+[mist.science](https://mist.science/model_grids.html), extracted under `MIST_HOME` (default
+`..\_external\mist`). They are "all rights reserved" and are never committed; only derived epochs are
+published. Results: [Stage 3 completion report](docs/stage3-completion.md) and
+[Stage 4 consequences report](docs/stage4-consequences.md). Both are independent research, not
+specialist-reviewed. All new integrator options default to frozen behavior.
+
 **Time units:** upstream uses G = 43007 (kpc, km/s, 1e10 Msun), so one code time unit is 0.978 Gyr, although it is labeled "Gyr" upstream. Results are reported in both code units (for comparison with the papers) and physical Gyr.
 
 ## Repository Structure

@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "config": "wu2026",
+    "config_source": "Wu et al. (2026), arXiv:2603.22863v1, Table 1",
+    "parameters": {
+      "MW": {
+        "m": [
+          100.0,
+          20.0
+        ],
+        "c": [
+          10.0,
+          2.0
+        ]
+      },
+      "M31": {
+        "m": [
+          130.0,
+          40.0
+        ],
+        "c": [
+          15.0,
+          2.5
+        ],
+        "dmod": [
+          24.407,
+          0.032
+        ],
+        "pmra": [
+          45.9,
+          8.1
+        ],
+        "pmdec": [
+          -20.5,
+          6.6
+        ],
+        "vr": [
+          -301.0,
+          1.0
+        ]
+      },
+      "M33": {
+        "m": [
+          30.0,
+          10.0
+        ],
+        "c": [
+          10.0,
+          2.0
+        ],
+        "dmod": [
+          24.67,
+          0.07
+        ],
+        "pmra": [
+          30.6,
+          5.7
+        ],
+        "pmdec": [
+          19.0,
+          5.7
+        ],
+        "vr": [
+          -179.2,
+          1.8
+        ]
+      },
+      "LMC": {
+        "m": [
+          15.0,
+          5.0
+        ],
+        "c": [
+          10.0,
+          2.0
+        ],
+        "dmod": [
+          18.477,
+          0.026
+        ],
+        "pmra": [
+          1910.0,
+          20.0
+        ],
+        "pmdec": [
+          229.0,
+          47.0
+        ],
+        "vr": [
+          262.2,
+          3.4
+        ]
+      }
+    },
+    "galaxies": [
+      "MW",
+      "M31",
+      "M33"
+    ],
+    "n_samples": 10000,
+    "clip_sigma": 2.0,
+    "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+    "workers": 12,
+    "runtime_seconds": 117.1,
+    "python": "3.13.14",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "astropy": "8.0.2",
+      "colossus": "1.4.0"
+    },
+    "time_unit_gyr": 0.977792221,
+    "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+    "settings": {
+      "t_end": 10.0,
+      "dt": 0.001,
+      "softening": 20.0,
+      "merger_threshold": 20.0,
+      "friction": "proportional",
+      "coulomb_log": "signed"
+    }
+  },
+  "summary": {
+    "n_samples": 10000,
+    "horizon_code_units": 10.0,
+    "horizon_gyr": 9.77792221,
+    "pairs": {
+      "MW-M31": {
+        "merged": 8033,
+        "fraction": 0.8033,
+        "fraction_95ci": [
+          0.7953932312286889,
+          0.8109738353559854
+        ],
+        "merge_time_code_units": {
+          "median": 6.4990000000000006,
+          "minus": 1.4637600000000006,
+          "plus": 1.3438799999999995,
+          "n": 8033
+        },
+        "merge_time_gyr": {
+          "median": 6.3546716442790006,
+          "minus": 1.4312531414109602,
+          "plus": 1.3140354099574791,
+          "n": 8033
+        }
+      },
+      "M33-M31": {
+        "merged": 4155,
+        "fraction": 0.4155,
+        "fraction_95ci": [
+          0.4058753881323894,
+          0.4251895075932784
+        ],
+        "merge_time_code_units": {
+          "median": 5.654,
+          "minus": 1.77936,
+          "plus": 1.7335999999999974,
+          "n": 4155
+        },
+        "merge_time_gyr": {
+          "median": 5.528437217534,
+          "minus": 1.73984436635856,
+          "plus": 1.6951005943255968,
+          "n": 4155
+        }
+      }
+    },
+    "first_pericentre_time_code_units": {
+      "median": 4.7735,
+      "minus": 0.5205000000000002,
+      "plus": 1.0084999999999997,
+      "n": 9990
+    },
+    "first_pericentre_distance_kpc": {
+      "median": 45.84329286916372,
+      "minus": 25.84329286916372,
+      "plus": 69.88597698401766,
+      "n": 9990
+    },
+    "m33_absorbed_before_mw_m31": 0.1939,
+    "m33_absorbed_after_mw_m31": 0.0352,
+    "minimum_separation_all_samples_kpc": {
+      "n_total": 10000,
+      "n_finite": 10000,
+      "n_censored_or_undefined": 0,
+      "q16": 20.08404024240279,
+      "median": 20.29820031186322,
+      "q84": 25.415986813629942
+    }
+  }
+}

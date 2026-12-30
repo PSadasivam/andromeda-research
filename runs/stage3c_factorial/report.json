@@ -1,0 +1,3477 @@
+{
+  "protocol": "docs/stage3-4-protocol.md",
+  "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+  "frozen_forecast_commit": "b39e80f8eef0fb52e6f4c1bd91ed970045fb9ecb",
+  "started_utc": "2026-12-30T04:53:55.473449+00:00",
+  "smoke_only": false,
+  "study": "factorial",
+  "time_unit_gyr": 0.977792221,
+  "scenarios": {
+    "factorial_A0B0C0": {
+      "metadata": {
+        "config": "factorial_A0B0C0",
+        "config_source": "Sawala (2025) fiducial priors with Wu (2026) values for factors none",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              48.9,
+              10.5
+            ],
+            "pmdec": [
+              -36.9,
+              8.1
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              31.0,
+              19.0
+            ],
+            "pmdec": [
+              -29.0,
+              16.0
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 125.4,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 5234,
+            "fraction": 0.5234,
+            "fraction_95ci": [
+              0.5136038078512103,
+              0.5331782210247585
+            ],
+            "merge_time_code_units": {
+              "median": 7.517,
+              "minus": 1.0577199999999998,
+              "plus": 1.3457199999999991,
+              "n": 5234
+            },
+            "merge_time_gyr": {
+              "median": 7.350064125257,
+              "minus": 1.0342303879961197,
+              "plus": 1.3158345476441182,
+              "n": 5234
+            }
+          },
+          "LMC-MW": {
+            "merged": 9991,
+            "fraction": 0.9991,
+            "fraction_95ci": [
+              0.9982902698786114,
+              0.9995264229417347
+            ],
+            "merge_time_code_units": {
+              "median": 1.2730000000000001,
+              "minus": 0.3660000000000001,
+              "plus": 0.6066000000000003,
+              "n": 9991
+            },
+            "merge_time_gyr": {
+              "median": 1.244729497333,
+              "minus": 0.35787195288600004,
+              "plus": 0.5931287612586003,
+              "n": 9991
+            }
+          },
+          "M33-M31": {
+            "merged": 8947,
+            "fraction": 0.8947,
+            "fraction_95ci": [
+              0.8885317762855007,
+              0.900565095395907
+            ],
+            "merge_time_code_units": {
+              "median": 3.3200000000000003,
+              "minus": 1.05564,
+              "plus": 1.7156399999999996,
+              "n": 8947
+            },
+            "merge_time_gyr": {
+              "median": 3.24627017372,
+              "minus": 1.0321965801764401,
+              "plus": 1.6775394460364392,
+              "n": 8947
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 6.053,
+          "minus": 0.9931199999999993,
+          "plus": 1.3319999999999999,
+          "n": 9769
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 117.94785566076926,
+          "minus": 89.36003382704808,
+          "plus": 221.10652142099423,
+          "n": 9769
+        },
+        "m33_absorbed_before_mw_m31": 0.8598,
+        "m33_absorbed_after_mw_m31": 0.0117,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.142736219523815,
+          "median": 20.64609161810256,
+          "q84": 341.97218802790576
+        }
+      }
+    },
+    "factorial_A0B0C1": {
+      "metadata": {
+        "config": "factorial_A0B0C1",
+        "config_source": "Sawala (2025) fiducial priors with Wu (2026) values for factors M31 concentration",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              15.0,
+              2.5
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              48.9,
+              10.5
+            ],
+            "pmdec": [
+              -36.9,
+              8.1
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              31.0,
+              19.0
+            ],
+            "pmdec": [
+              -29.0,
+              16.0
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 122.3,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 5017,
+            "fraction": 0.5017,
+            "fraction_95ci": [
+              0.4919014655514092,
+              0.5114972288541099
+            ],
+            "merge_time_code_units": {
+              "median": 7.4990000000000006,
+              "minus": 1.0910000000000002,
+              "plus": 1.4288799999999977,
+              "n": 5017
+            },
+            "merge_time_gyr": {
+              "median": 7.332463865279,
+              "minus": 1.0667713131110004,
+              "plus": 1.3971477487424773,
+              "n": 5017
+            }
+          },
+          "LMC-MW": {
+            "merged": 9988,
+            "fraction": 0.9988,
+            "fraction_95ci": [
+              0.997903527535194,
+              0.9993133956841782
+            ],
+            "merge_time_code_units": {
+              "median": 1.2730000000000001,
+              "minus": 0.3660000000000001,
+              "plus": 0.6059999999999999,
+              "n": 9988
+            },
+            "merge_time_gyr": {
+              "median": 1.244729497333,
+              "minus": 0.35787195288600004,
+              "plus": 0.5925420859259998,
+              "n": 9988
+            }
+          },
+          "M33-M31": {
+            "merged": 8931,
+            "fraction": 0.8931,
+            "fraction_95ci": [
+              0.886892316084014,
+              0.8990057843921994
+            ],
+            "merge_time_code_units": {
+              "median": 3.473,
+              "minus": 1.1341999999999999,
+              "plus": 1.9400000000000004,
+              "n": 8931
+            },
+            "merge_time_gyr": {
+              "median": 3.395872383533,
+              "minus": 1.1090119370581997,
+              "plus": 1.8969169087400006,
+              "n": 8931
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 5.99,
+          "minus": 0.9359999999999999,
+          "plus": 1.221,
+          "n": 9774
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 135.4361536344756,
+          "minus": 103.07458247623642,
+          "plus": 204.47695040688103,
+          "n": 9774
+        },
+        "m33_absorbed_before_mw_m31": 0.8432,
+        "m33_absorbed_after_mw_m31": 0.0167,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.154212127132663,
+          "median": 20.742905235383198,
+          "q84": 342.3263953219264
+        }
+      }
+    },
+    "factorial_A0B1C0": {
+      "metadata": {
+        "config": "factorial_A0B1C0",
+        "config_source": "Sawala (2025) fiducial priors with Wu (2026) values for factors M33 proper motion",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              48.9,
+              10.5
+            ],
+            "pmdec": [
+              -36.9,
+              8.1
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              30.6,
+              5.7
+            ],
+            "pmdec": [
+              19.0,
+              5.7
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 88.5,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 5037,
+            "fraction": 0.5037,
+            "fraction_95ci": [
+              0.4939009091123609,
+              0.5134962492996514
+            ],
+            "merge_time_code_units": {
+              "median": 7.586,
+              "minus": 1.3737200000000005,
+              "plus": 1.4154799999999987,
+              "n": 5037
+            },
+            "merge_time_gyr": {
+              "median": 7.417531788506,
+              "minus": 1.3432127298321204,
+              "plus": 1.3840453329810778,
+              "n": 5037
+            }
+          },
+          "LMC-MW": {
+            "merged": 9989,
+            "fraction": 0.9989,
+            "fraction_95ci": [
+              0.998031197071181,
+              0.9993856493485158
+            ],
+            "merge_time_code_units": {
+              "median": 1.2730000000000001,
+              "minus": 0.3660000000000001,
+              "plus": 0.6069200000000001,
+              "n": 9989
+            },
+            "merge_time_gyr": {
+              "median": 1.244729497333,
+              "minus": 0.35787195288600004,
+              "plus": 0.59344165476932,
+              "n": 9989
+            }
+          },
+          "M33-M31": {
+            "merged": 1958,
+            "fraction": 0.1958,
+            "fraction_95ci": [
+              0.18813999189222227,
+              0.20369363272018157
+            ],
+            "merge_time_code_units": {
+              "median": 7.570500000000001,
+              "minus": 2.3183000000000007,
+              "plus": 1.4132599999999993,
+              "n": 1958
+            },
+            "merge_time_gyr": {
+              "median": 7.4023760090805,
+              "minus": 2.2668157059443006,
+              "plus": 1.38187463425046,
+              "n": 1958
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 6.251,
+          "minus": 1.085,
+          "plus": 1.4979200000000006,
+          "n": 9514
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 86.12997376976483,
+          "minus": 60.91591952920274,
+          "plus": 279.65095172929824,
+          "n": 9514
+        },
+        "m33_absorbed_before_mw_m31": 0.0377,
+        "m33_absorbed_after_mw_m31": 0.024,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.154546519249138,
+          "median": 20.712590449538823,
+          "q84": 382.5084604295563
+        }
+      }
+    },
+    "factorial_A0B1C1": {
+      "metadata": {
+        "config": "factorial_A0B1C1",
+        "config_source": "Sawala (2025) fiducial priors with Wu (2026) values for factors M33 proper motion, M31 concentration",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              15.0,
+              2.5
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              48.9,
+              10.5
+            ],
+            "pmdec": [
+              -36.9,
+              8.1
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              30.6,
+              5.7
+            ],
+            "pmdec": [
+              19.0,
+              5.7
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 79.7,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 5114,
+            "fraction": 0.5114,
+            "fraction_95ci": [
+              0.5016002301896452,
+              0.5211910146473653
+            ],
+            "merge_time_code_units": {
+              "median": 7.402,
+              "minus": 1.28484,
+              "plus": 1.4820000000000002,
+              "n": 5114
+            },
+            "merge_time_gyr": {
+              "median": 7.2376180198419995,
+              "minus": 1.2563065572296397,
+              "plus": 1.4490880715220005,
+              "n": 5114
+            }
+          },
+          "LMC-MW": {
+            "merged": 9989,
+            "fraction": 0.9989,
+            "fraction_95ci": [
+              0.998031197071181,
+              0.9993856493485158
+            ],
+            "merge_time_code_units": {
+              "median": 1.2730000000000001,
+              "minus": 0.3660000000000001,
+              "plus": 0.6069200000000001,
+              "n": 9989
+            },
+            "merge_time_gyr": {
+              "median": 1.244729497333,
+              "minus": 0.35787195288600004,
+              "plus": 0.59344165476932,
+              "n": 9989
+            }
+          },
+          "M33-M31": {
+            "merged": 2227,
+            "fraction": 0.2227,
+            "fraction_95ci": [
+              0.21465275561310973,
+              0.23096020988662594
+            ],
+            "merge_time_code_units": {
+              "median": 7.0600000000000005,
+              "minus": 1.2545200000000003,
+              "plus": 1.4975199999999997,
+              "n": 2227
+            },
+            "merge_time_gyr": {
+              "median": 6.9032130802600005,
+              "minus": 1.226659897088921,
+              "plus": 1.4642634067919182,
+              "n": 2227
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 6.308,
+          "minus": 1.1225599999999991,
+          "plus": 1.43656,
+          "n": 9535
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 86.67021923599417,
+          "minus": 65.70954445064743,
+          "plus": 282.74542159042176,
+          "n": 9535
+        },
+        "m33_absorbed_before_mw_m31": 0.0279,
+        "m33_absorbed_after_mw_m31": 0.0205,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.134669474760244,
+          "median": 20.648106407407596,
+          "q84": 385.7857435376881
+        }
+      }
+    },
+    "factorial_A1B0C0": {
+      "metadata": {
+        "config": "factorial_A1B0C0",
+        "config_source": "Sawala (2025) fiducial priors with Wu (2026) values for factors M31 proper motion",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              45.9,
+              8.1
+            ],
+            "pmdec": [
+              -20.5,
+              6.6
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              31.0,
+              19.0
+            ],
+            "pmdec": [
+              -29.0,
+              16.0
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 88.7,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 8774,
+            "fraction": 0.8774,
+            "fraction_95ci": [
+              0.8708264387490124,
+              0.88368371927623
+            ],
+            "merge_time_code_units": {
+              "median": 6.5335,
+              "minus": 1.9095000000000004,
+              "plus": 1.1875,
+              "n": 8774
+            },
+            "merge_time_gyr": {
+              "median": 6.3884054759035,
+              "minus": 1.8670942459995006,
+              "plus": 1.1611282624375,
+              "n": 8774
+            }
+          },
+          "LMC-MW": {
+            "merged": 9997,
+            "fraction": 0.9997,
+            "fraction_95ci": [
+              0.9991182642209191,
+              0.9998979678013749
+            ],
+            "merge_time_code_units": {
+              "median": 1.274,
+              "minus": 0.367,
+              "plus": 0.609,
+              "n": 9997
+            },
+            "merge_time_gyr": {
+              "median": 1.245707289554,
+              "minus": 0.35884974510699996,
+              "plus": 0.595475462589,
+              "n": 9997
+            }
+          },
+          "M33-M31": {
+            "merged": 9460,
+            "fraction": 0.946,
+            "fraction_95ci": [
+              0.9413964118050779,
+              0.950261061642877
+            ],
+            "merge_time_code_units": {
+              "median": 3.3810000000000002,
+              "minus": 1.1230000000000002,
+              "plus": 1.6399999999999997,
+              "n": 9460
+            },
+            "merge_time_gyr": {
+              "median": 3.3059154992010003,
+              "minus": 1.0980606641830004,
+              "plus": 1.6035792424399995,
+              "n": 9460
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 5.005,
+          "minus": 0.5039999999999996,
+          "plus": 0.8140000000000001,
+          "n": 9967
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 29.13347104288034,
+          "minus": 9.133471042880341,
+          "plus": 35.201309580183064,
+          "n": 9967
+        },
+        "m33_absorbed_before_mw_m31": 0.8383,
+        "m33_absorbed_after_mw_m31": 0.0515,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.096808909484654,
+          "median": 20.32994869558395,
+          "q84": 20.684408824269354
+        }
+      }
+    },
+    "factorial_A1B0C1": {
+      "metadata": {
+        "config": "factorial_A1B0C1",
+        "config_source": "Sawala (2025) fiducial priors with Wu (2026) values for factors M31 proper motion, M31 concentration",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              15.0,
+              2.5
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              45.9,
+              8.1
+            ],
+            "pmdec": [
+              -20.5,
+              6.6
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              31.0,
+              19.0
+            ],
+            "pmdec": [
+              -29.0,
+              16.0
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 123.7,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 8730,
+            "fraction": 0.873,
+            "fraction_95ci": [
+              0.8663302994789875,
+              0.8793832377319702
+            ],
+            "merge_time_code_units": {
+              "median": 6.384,
+              "minus": 1.7610000000000001,
+              "plus": 1.2013599999999993,
+              "n": 8730
+            },
+            "merge_time_gyr": {
+              "median": 6.242225538864,
+              "minus": 1.721892101181,
+              "plus": 1.17468046262056,
+              "n": 8730
+            }
+          },
+          "LMC-MW": {
+            "merged": 9995,
+            "fraction": 0.9995,
+            "fraction_95ci": [
+              0.998829974046456,
+              0.9997864115751888
+            ],
+            "merge_time_code_units": {
+              "median": 1.2730000000000001,
+              "minus": 0.3660000000000001,
+              "plus": 0.609,
+              "n": 9995
+            },
+            "merge_time_gyr": {
+              "median": 1.244729497333,
+              "minus": 0.35787195288600004,
+              "plus": 0.595475462589,
+              "n": 9995
+            }
+          },
+          "M33-M31": {
+            "merged": 9519,
+            "fraction": 0.9519,
+            "fraction_95ci": [
+              0.9475298043962603,
+              0.9559231378708493
+            ],
+            "merge_time_code_units": {
+              "median": 3.523,
+              "minus": 1.17312,
+              "plus": 1.74112,
+              "n": 9519
+            },
+            "merge_time_gyr": {
+              "median": 3.444761994583,
+              "minus": 1.14706761029952,
+              "plus": 1.70245359182752,
+              "n": 9519
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 5.008,
+          "minus": 0.508,
+          "plus": 0.8360000000000003,
+          "n": 9970
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 27.937769609455685,
+          "minus": 7.937769609455685,
+          "plus": 34.99912800776879,
+          "n": 9970
+        },
+        "m33_absorbed_before_mw_m31": 0.8182,
+        "m33_absorbed_after_mw_m31": 0.0654,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.09339557876218,
+          "median": 20.316765729331514,
+          "q84": 20.682844590630303
+        }
+      }
+    },
+    "factorial_A1B1C0": {
+      "metadata": {
+        "config": "factorial_A1B1C0",
+        "config_source": "Sawala (2025) fiducial priors with Wu (2026) values for factors M31 proper motion, M33 proper motion",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              45.9,
+              8.1
+            ],
+            "pmdec": [
+              -20.5,
+              6.6
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              30.6,
+              5.7
+            ],
+            "pmdec": [
+              19.0,
+              5.7
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 139.4,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 8690,
+            "fraction": 0.869,
+            "fraction_95ci": [
+              0.8622451307168414,
+              0.8754714784811303
+            ],
+            "merge_time_code_units": {
+              "median": 6.736,
+              "minus": 1.7849999999999993,
+              "plus": 1.3387599999999997,
+              "n": 8690
+            },
+            "merge_time_gyr": {
+              "median": 6.5864084006559995,
+              "minus": 1.745359114484999,
+              "plus": 1.309029113785959,
+              "n": 8690
+            }
+          },
+          "LMC-MW": {
+            "merged": 9994,
+            "fraction": 0.9994,
+            "fraction_95ci": [
+              0.9986914758960393,
+              0.9997249865252805
+            ],
+            "merge_time_code_units": {
+              "median": 1.274,
+              "minus": 0.367,
+              "plus": 0.609,
+              "n": 9994
+            },
+            "merge_time_gyr": {
+              "median": 1.245707289554,
+              "minus": 0.35884974510699996,
+              "plus": 0.595475462589,
+              "n": 9994
+            }
+          },
+          "M33-M31": {
+            "merged": 5644,
+            "fraction": 0.5644,
+            "fraction_95ci": [
+              0.5546589118129681,
+              0.5740916291961089
+            ],
+            "merge_time_code_units": {
+              "median": 5.692500000000001,
+              "minus": 1.6205000000000007,
+              "plus": 2.4444999999999997,
+              "n": 5644
+            },
+            "merge_time_gyr": {
+              "median": 5.5660822180425,
+              "minus": 1.5845122941305005,
+              "plus": 2.3902130842344995,
+              "n": 5644
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 5.32,
+          "minus": 0.5990000000000002,
+          "plus": 0.9143199999999991,
+          "n": 9949
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 28.678255125300364,
+          "minus": 8.678255125300364,
+          "plus": 30.858975502237445,
+          "n": 9949
+        },
+        "m33_absorbed_before_mw_m31": 0.2378,
+        "m33_absorbed_after_mw_m31": 0.0659,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.093327928120537,
+          "median": 20.318953353942334,
+          "q84": 20.685203273725243
+        }
+      }
+    },
+    "factorial_A1B1C1": {
+      "metadata": {
+        "config": "factorial_A1B1C1",
+        "config_source": "Sawala (2025) fiducial priors with Wu (2026) values for factors M31 proper motion, M33 proper motion, M31 concentration",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              15.0,
+              2.5
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              45.9,
+              8.1
+            ],
+            "pmdec": [
+              -20.5,
+              6.6
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              30.6,
+              5.7
+            ],
+            "pmdec": [
+              19.0,
+              5.7
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 119.3,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 9010,
+            "fraction": 0.901,
+            "fraction_95ci": [
+              0.8949914473176729,
+              0.906700585984188
+            ],
+            "merge_time_code_units": {
+              "median": 6.527,
+              "minus": 1.5270000000000001,
+              "plus": 1.2745600000000001,
+              "n": 9010
+            },
+            "merge_time_gyr": {
+              "median": 6.382049826467,
+              "minus": 1.4930887214670001,
+              "plus": 1.24625485319776,
+              "n": 9010
+            }
+          },
+          "LMC-MW": {
+            "merged": 9995,
+            "fraction": 0.9995,
+            "fraction_95ci": [
+              0.998829974046456,
+              0.9997864115751888
+            ],
+            "merge_time_code_units": {
+              "median": 1.274,
+              "minus": 0.367,
+              "plus": 0.609,
+              "n": 9995
+            },
+            "merge_time_gyr": {
+              "median": 1.245707289554,
+              "minus": 0.35884974510699996,
+              "plus": 0.595475462589,
+              "n": 9995
+            }
+          },
+          "M33-M31": {
+            "merged": 5756,
+            "fraction": 0.5756,
+            "fraction_95ci": [
+              0.5658856329718573,
+              0.5852563064735807
+            ],
+            "merge_time_code_units": {
+              "median": 5.939500000000001,
+              "minus": 1.6099000000000006,
+              "plus": 1.5504999999999995,
+              "n": 5756
+            },
+            "merge_time_gyr": {
+              "median": 5.8075968966295,
+              "minus": 1.5741476965878993,
+              "plus": 1.5160668386605005,
+              "n": 5756
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 5.341,
+          "minus": 0.601,
+          "plus": 0.9989999999999997,
+          "n": 9952
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 26.184876336808294,
+          "minus": 6.184876336808294,
+          "plus": 26.8401488494653,
+          "n": 9952
+        },
+        "m33_absorbed_before_mw_m31": 0.2067,
+        "m33_absorbed_after_mw_m31": 0.0561,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.085585488894534,
+          "median": 20.293745378722164,
+          "q84": 20.60582174958933
+        }
+      }
+    },
+    "satellites_MW_M31": {
+      "metadata": {
+        "config": "wu2026",
+        "config_source": "Wu et al. (2026), arXiv:2603.22863v1, Table 1",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              15.0,
+              2.5
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              45.9,
+              8.1
+            ],
+            "pmdec": [
+              -20.5,
+              6.6
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              30.6,
+              5.7
+            ],
+            "pmdec": [
+              19.0,
+              5.7
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 52.5,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 8061,
+            "fraction": 0.8061,
+            "fraction_95ci": [
+              0.7982343077538849,
+              0.8137306084398799
+            ],
+            "merge_time_code_units": {
+              "median": 5.748,
+              "minus": 1.9014000000000002,
+              "plus": 1.3313999999999995,
+              "n": 8061
+            },
+            "merge_time_gyr": {
+              "median": 5.620349686308,
+              "minus": 1.8591741290094,
+              "plus": 1.3018325630393992,
+              "n": 8061
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 4.106,
+          "minus": 0.2859999999999996,
+          "plus": 0.4630000000000001,
+          "n": 10000
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 36.20306585182619,
+          "minus": 16.20306585182619,
+          "plus": 57.65645186774314,
+          "n": 10000
+        },
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.09650821258162,
+          "median": 20.323786887866227,
+          "q84": 23.92043532438634
+        }
+      }
+    },
+    "satellites_MW_M31_M33": {
+      "metadata": {
+        "config": "wu2026",
+        "config_source": "Wu et al. (2026), arXiv:2603.22863v1, Table 1",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              15.0,
+              2.5
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              45.9,
+              8.1
+            ],
+            "pmdec": [
+              -20.5,
+              6.6
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              30.6,
+              5.7
+            ],
+            "pmdec": [
+              19.0,
+              5.7
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "M33"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 117.1,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 8033,
+            "fraction": 0.8033,
+            "fraction_95ci": [
+              0.7953932312286889,
+              0.8109738353559854
+            ],
+            "merge_time_code_units": {
+              "median": 6.4990000000000006,
+              "minus": 1.4637600000000006,
+              "plus": 1.3438799999999995,
+              "n": 8033
+            },
+            "merge_time_gyr": {
+              "median": 6.3546716442790006,
+              "minus": 1.4312531414109602,
+              "plus": 1.3140354099574791,
+              "n": 8033
+            }
+          },
+          "M33-M31": {
+            "merged": 4155,
+            "fraction": 0.4155,
+            "fraction_95ci": [
+              0.4058753881323894,
+              0.4251895075932784
+            ],
+            "merge_time_code_units": {
+              "median": 5.654,
+              "minus": 1.77936,
+              "plus": 1.7335999999999974,
+              "n": 4155
+            },
+            "merge_time_gyr": {
+              "median": 5.528437217534,
+              "minus": 1.73984436635856,
+              "plus": 1.6951005943255968,
+              "n": 4155
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 4.7735,
+          "minus": 0.5205000000000002,
+          "plus": 1.0084999999999997,
+          "n": 9990
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 45.84329286916372,
+          "minus": 25.84329286916372,
+          "plus": 69.88597698401766,
+          "n": 9990
+        },
+        "m33_absorbed_before_mw_m31": 0.1939,
+        "m33_absorbed_after_mw_m31": 0.0352,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.08404024240279,
+          "median": 20.29820031186322,
+          "q84": 25.415986813629942
+        }
+      }
+    },
+    "satellites_MW_M31_LMC": {
+      "metadata": {
+        "config": "wu2026",
+        "config_source": "Wu et al. (2026), arXiv:2603.22863v1, Table 1",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              15.0,
+              2.5
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              45.9,
+              8.1
+            ],
+            "pmdec": [
+              -20.5,
+              6.6
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              30.6,
+              5.7
+            ],
+            "pmdec": [
+              19.0,
+              5.7
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC"
+        ],
+        "n_samples": 10000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 64.1,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 10000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 9008,
+            "fraction": 0.9008,
+            "fraction_95ci": [
+              0.8947862695273323,
+              0.9065059173738794
+            ],
+            "merge_time_code_units": {
+              "median": 5.988,
+              "minus": 1.5970000000000004,
+              "plus": 1.1919999999999993,
+              "n": 9008
+            },
+            "merge_time_gyr": {
+              "median": 5.8550198193480005,
+              "minus": 1.561534176937001,
+              "plus": 1.165528327431999,
+              "n": 9008
+            }
+          },
+          "LMC-MW": {
+            "merged": 9994,
+            "fraction": 0.9994,
+            "fraction_95ci": [
+              0.9986914758960393,
+              0.9997249865252805
+            ],
+            "merge_time_code_units": {
+              "median": 1.274,
+              "minus": 0.367,
+              "plus": 0.609119999999999,
+              "n": 9994
+            },
+            "merge_time_gyr": {
+              "median": 1.245707289554,
+              "minus": 0.35884974510699996,
+              "plus": 0.5955927976555191,
+              "n": 9994
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 4.692,
+          "minus": 0.41415999999999986,
+          "plus": 0.6840000000000002,
+          "n": 10000
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 28.500523103593217,
+          "minus": 8.500523103593217,
+          "plus": 37.28723934948666,
+          "n": 10000
+        },
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 10000,
+          "n_finite": 10000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.08479619016822,
+          "median": 20.28725570131425,
+          "q84": 20.584681560727397
+        }
+      }
+    },
+    "sawala_gate_half": {
+      "metadata": {
+        "config": "sawala2025",
+        "config_source": "Sawala et al. (2025), Nature Astronomy 9, 1206; upstream notebook commit e04820e, DefineParameters('fiducial')",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              48.9,
+              10.5
+            ],
+            "pmdec": [
+              -36.9,
+              8.1
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              31.0,
+              19.0
+            ],
+            "pmdec": [
+              -29.0,
+              16.0
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 1000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 44.4,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.0005,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 1000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 525,
+            "fraction": 0.525,
+            "fraction_95ci": [
+              0.49401247021699196,
+              0.5557961918557234
+            ],
+            "merge_time_code_units": {
+              "median": 7.486,
+              "minus": 1.0335999999999999,
+              "plus": 1.255300000000001,
+              "n": 525
+            },
+            "merge_time_gyr": {
+              "median": 7.319752566406,
+              "minus": 1.0106460396256,
+              "plus": 1.2274225750212997,
+              "n": 525
+            }
+          },
+          "LMC-MW": {
+            "merged": 1000,
+            "fraction": 1.0,
+            "fraction_95ci": [
+              0.9961732414543059,
+              1.0
+            ],
+            "merge_time_code_units": {
+              "median": 1.30475,
+              "minus": 0.40675000000000006,
+              "plus": 0.6028699999999998,
+              "n": 1000
+            },
+            "merge_time_gyr": {
+              "median": 1.27577440034975,
+              "minus": 0.39771698589175,
+              "plus": 0.5894815962742697,
+              "n": 1000
+            }
+          },
+          "M33-M31": {
+            "merged": 893,
+            "fraction": 0.893,
+            "fraction_95ci": [
+              0.872315041963094,
+              0.9106771258199905
+            ],
+            "merge_time_code_units": {
+              "median": 3.2645,
+              "minus": 0.9732799999999999,
+              "plus": 1.8066399999999998,
+              "n": 893
+            },
+            "merge_time_gyr": {
+              "median": 3.1920027054544997,
+              "minus": 0.9516656128548799,
+              "plus": 1.76651853814744,
+              "n": 893
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 6.014,
+          "minus": 0.9854000000000003,
+          "plus": 1.3741599999999998,
+          "n": 974
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 110.44384628647343,
+          "minus": 81.3949590876375,
+          "plus": 238.18755268373087,
+          "n": 974
+        },
+        "m33_absorbed_before_mw_m31": 0.862,
+        "m33_absorbed_after_mw_m31": 0.01,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 1000,
+          "n_finite": 1000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.074313745624487,
+          "median": 20.304018602772587,
+          "q84": 354.6593317136747
+        }
+      }
+    },
+    "sawala_gate_quarter": {
+      "metadata": {
+        "config": "sawala2025",
+        "config_source": "Sawala et al. (2025), Nature Astronomy 9, 1206; upstream notebook commit e04820e, DefineParameters('fiducial')",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              48.9,
+              10.5
+            ],
+            "pmdec": [
+              -36.9,
+              8.1
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              31.0,
+              19.0
+            ],
+            "pmdec": [
+              -29.0,
+              16.0
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 1000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 82.5,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.00025,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 1000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 526,
+            "fraction": 0.526,
+            "fraction_95ci": [
+              0.49501179036730153,
+              0.5567892181883224
+            ],
+            "merge_time_code_units": {
+              "median": 7.486125,
+              "minus": 1.0336249999999998,
+              "plus": 1.2491250000000003,
+              "n": 526
+            },
+            "merge_time_gyr": {
+              "median": 7.319874790433625,
+              "minus": 1.0106704844311247,
+              "plus": 1.2213847080566254,
+              "n": 526
+            }
+          },
+          "LMC-MW": {
+            "merged": 1000,
+            "fraction": 1.0,
+            "fraction_95ci": [
+              0.9961732414543059,
+              1.0
+            ],
+            "merge_time_code_units": {
+              "median": 1.30475,
+              "minus": 0.4065000000000001,
+              "plus": 0.6030799999999996,
+              "n": 1000
+            },
+            "merge_time_gyr": {
+              "median": 1.27577440034975,
+              "minus": 0.39747253783650005,
+              "plus": 0.5896869326406797,
+              "n": 1000
+            }
+          },
+          "M33-M31": {
+            "merged": 894,
+            "fraction": 0.894,
+            "fraction_95ci": [
+              0.8733895810017014,
+              0.9115949332642916
+            ],
+            "merge_time_code_units": {
+              "median": 3.2655000000000003,
+              "minus": 0.9741200000000001,
+              "plus": 1.8074399999999997,
+              "n": 894
+            },
+            "merge_time_gyr": {
+              "median": 3.1929804976755,
+              "minus": 0.9524869583205198,
+              "plus": 1.7673007719242402,
+              "n": 894
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 6.016875,
+          "minus": 0.9873749999999992,
+          "plus": 1.3803750000000008,
+          "n": 976
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 109.81661206100236,
+          "minus": 80.8164676044235,
+          "plus": 238.62463260917136,
+          "n": 976
+        },
+        "m33_absorbed_before_mw_m31": 0.862,
+        "m33_absorbed_after_mw_m31": 0.01,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 1000,
+          "n_finite": 1000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.033473877448674,
+          "median": 20.16463416949447,
+          "q84": 354.53624640119676
+        }
+      }
+    },
+    "sawala2025_n50000": {
+      "metadata": {
+        "config": "sawala2025",
+        "config_source": "Sawala et al. (2025), Nature Astronomy 9, 1206; upstream notebook commit e04820e, DefineParameters('fiducial')",
+        "parameters": {
+          "MW": {
+            "m": [
+              100.0,
+              20.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ]
+          },
+          "M31": {
+            "m": [
+              130.0,
+              40.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.407,
+              0.032
+            ],
+            "pmra": [
+              48.9,
+              10.5
+            ],
+            "pmdec": [
+              -36.9,
+              8.1
+            ],
+            "vr": [
+              -301.0,
+              1.0
+            ]
+          },
+          "M33": {
+            "m": [
+              30.0,
+              10.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              24.67,
+              0.07
+            ],
+            "pmra": [
+              31.0,
+              19.0
+            ],
+            "pmdec": [
+              -29.0,
+              16.0
+            ],
+            "vr": [
+              -179.2,
+              1.8
+            ]
+          },
+          "LMC": {
+            "m": [
+              15.0,
+              5.0
+            ],
+            "c": [
+              10.0,
+              2.0
+            ],
+            "dmod": [
+              18.477,
+              0.026
+            ],
+            "pmra": [
+              1910.0,
+              20.0
+            ],
+            "pmdec": [
+              229.0,
+              47.0
+            ],
+            "vr": [
+              262.2,
+              3.4
+            ]
+          }
+        },
+        "galaxies": [
+          "MW",
+          "M31",
+          "LMC",
+          "M33"
+        ],
+        "n_samples": 50000,
+        "clip_sigma": 2.0,
+        "upstream_commit": "e04820ec366c57a9f03ac3af14bcf62b5467eb2e",
+        "workers": 12,
+        "runtime_seconds": 506.9,
+        "python": "3.13.14",
+        "packages": {
+          "numpy": "2.5.4",
+          "scipy": "1.18.1",
+          "astropy": "8.0.2",
+          "colossus": "1.4.0"
+        },
+        "time_unit_gyr": 0.977792221,
+        "research_commit": "1985042bcd0da8fca9aabab32c82abe795bbf18f",
+        "settings": {
+          "t_end": 10.0,
+          "dt": 0.001,
+          "softening": 20.0,
+          "merger_threshold": 20.0,
+          "friction": "proportional",
+          "coulomb_log": "signed"
+        }
+      },
+      "summary": {
+        "n_samples": 50000,
+        "horizon_code_units": 10.0,
+        "horizon_gyr": 9.77792221,
+        "pairs": {
+          "MW-M31": {
+            "merged": 26202,
+            "fraction": 0.52404,
+            "fraction_95ci": [
+              0.5196607767373331,
+              0.5284155295995876
+            ],
+            "merge_time_code_units": {
+              "median": 7.5504999999999995,
+              "minus": 1.081339999999999,
+              "plus": 1.3415,
+              "n": 26202
+            },
+            "merge_time_gyr": {
+              "median": 7.382820164660499,
+              "minus": 1.0573258402561398,
+              "plus": 1.3117082644715001,
+              "n": 26202
+            }
+          },
+          "LMC-MW": {
+            "merged": 49966,
+            "fraction": 0.99932,
+            "fraction_95ci": [
+              0.9990499603320272,
+              0.9995133208722705
+            ],
+            "merge_time_code_units": {
+              "median": 1.278,
+              "minus": 0.365,
+              "plus": 0.611,
+              "n": 49966
+            },
+            "merge_time_gyr": {
+              "median": 1.249618458438,
+              "minus": 0.3568941606649999,
+              "plus": 0.597431047031,
+              "n": 49966
+            }
+          },
+          "M33-M31": {
+            "merged": 44888,
+            "fraction": 0.89776,
+            "fraction_95ci": [
+              0.8950738241328577,
+              0.9003850614151305
+            ],
+            "merge_time_code_units": {
+              "median": 3.302,
+              "minus": 1.044,
+              "plus": 1.7340000000000004,
+              "n": 44888
+            },
+            "merge_time_gyr": {
+              "median": 3.228669913742,
+              "minus": 1.020815078724,
+              "plus": 1.6954917112140007,
+              "n": 44888
+            }
+          }
+        },
+        "first_pericentre_time_code_units": {
+          "median": 6.069,
+          "minus": 0.9929999999999994,
+          "plus": 1.351,
+          "n": 48857
+        },
+        "first_pericentre_distance_kpc": {
+          "median": 119.249127599381,
+          "minus": 90.5167753823879,
+          "plus": 218.47641998103722,
+          "n": 48857
+        },
+        "m33_absorbed_before_mw_m31": 0.864,
+        "m33_absorbed_after_mw_m31": 0.01054,
+        "minimum_separation_all_samples_kpc": {
+          "n_total": 50000,
+          "n_finite": 50000,
+          "n_censored_or_undefined": 0,
+          "q16": 20.14533406087926,
+          "median": 20.64738312972952,
+          "q84": 341.83454971724035
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Diagnostics of the frozen semi-analytic model; not a replacement forecast.",
+    "Sampling intervals exclude observational and model uncertainty."
+  ],
+  "E2_cells": {
+    "factorial_A0B0C0": {
+      "merged": 5234,
+      "fraction": 0.5234,
+      "merge_time_gyr": {
+        "n_finite": 5234,
+        "q16": 6.31583373726088,
+        "median": 7.350064125257,
+        "q84": 8.665898672901118
+      },
+      "first_pericentre_time_gyr": {
+        "n_finite": 9769,
+        "q16": 4.9475113031934805,
+        "median": 5.918576313712999,
+        "q84": 7.220995552084999
+      },
+      "first_pericentre_distance_kpc": {
+        "n_finite": 9769,
+        "q16": 28.587821833721176,
+        "median": 117.94785566076926,
+        "q84": 339.0543770817635
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_finite": 9991,
+        "q16": 0.886857544447,
+        "median": 1.244729497333,
+        "q84": 1.8378582585916003
+      },
+      "reproduces_stage1_exactly": {
+        "merge_time_MW-M31": true,
+        "first_pericentre_time": true,
+        "absorbed_time_M33": true
+      }
+    },
+    "factorial_A0B0C1": {
+      "merged": 5017,
+      "fraction": 0.5017,
+      "merge_time_gyr": {
+        "n_finite": 5017,
+        "q16": 6.265692552168,
+        "median": 7.332463865279,
+        "q84": 8.729611614021477
+      },
+      "first_pericentre_time_gyr": {
+        "n_finite": 9774,
+        "q16": 4.941761884934,
+        "median": 5.85697540379,
+        "q84": 7.050859705631
+      },
+      "first_pericentre_distance_kpc": {
+        "n_finite": 9774,
+        "q16": 32.36157115823919,
+        "median": 135.4361536344756,
+        "q84": 339.91310404135663
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_finite": 9988,
+        "q16": 0.886857544447,
+        "median": 1.244729497333,
+        "q84": 1.8372715832589999
+      }
+    },
+    "factorial_A0B1C0": {
+      "merged": 5037,
+      "fraction": 0.5037,
+      "merge_time_gyr": {
+        "n_finite": 5037,
+        "q16": 6.07431905867388,
+        "median": 7.417531788506,
+        "q84": 8.801577121487078
+      },
+      "first_pericentre_time_gyr": {
+        "n_finite": 9514,
+        "q16": 5.051274613686,
+        "median": 6.1121791734710005,
+        "q84": 7.57683369715132
+      },
+      "first_pericentre_distance_kpc": {
+        "n_finite": 9514,
+        "q16": 25.214054240562092,
+        "median": 86.12997376976483,
+        "q84": 365.7809254990631
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_finite": 9989,
+        "q16": 0.886857544447,
+        "median": 1.244729497333,
+        "q84": 1.83817115210232
+      }
+    },
+    "factorial_A0B1C1": {
+      "merged": 5114,
+      "fraction": 0.5114,
+      "merge_time_gyr": {
+        "n_finite": 5114,
+        "q16": 5.98131146261236,
+        "median": 7.2376180198419995,
+        "q84": 8.686706091364
+      },
+      "first_pericentre_time_gyr": {
+        "n_finite": 9535,
+        "q16": 5.07028289446224,
+        "median": 6.167913330068,
+        "q84": 7.57257052306776
+      },
+      "first_pericentre_distance_kpc": {
+        "n_finite": 9535,
+        "q16": 20.960674785346743,
+        "median": 86.67021923599417,
+        "q84": 369.41564082641594
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_finite": 9989,
+        "q16": 0.886857544447,
+        "median": 1.244729497333,
+        "q84": 1.83817115210232
+      }
+    },
+    "factorial_A1B0C0": {
+      "merged": 8774,
+      "fraction": 0.8774,
+      "merge_time_gyr": {
+        "n_finite": 8774,
+        "q16": 4.521311229904,
+        "median": 6.3884054759035,
+        "q84": 7.549533738341
+      },
+      "first_pericentre_time_gyr": {
+        "n_finite": 9967,
+        "q16": 4.401042786721,
+        "median": 4.893850066104999,
+        "q84": 5.6897729339989995
+      },
+      "first_pericentre_distance_kpc": {
+        "n_finite": 9967,
+        "q16": 20.0,
+        "median": 29.13347104288034,
+        "q84": 64.33478062306341
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_finite": 9997,
+        "q16": 0.886857544447,
+        "median": 1.245707289554,
+        "q84": 1.841182752143
+      }
+    },
+    "factorial_A1B0C1": {
+      "merged": 8730,
+      "fraction": 0.873,
+      "merge_time_gyr": {
+        "n_finite": 8730,
+        "q16": 4.520333437683,
+        "median": 6.242225538864,
+        "q84": 7.41690600148456
+      },
+      "first_pericentre_time_gyr": {
+        "n_finite": 9970,
+        "q16": 4.4000649945,
+        "median": 4.896783442768,
+        "q84": 5.714217739524
+      },
+      "first_pericentre_distance_kpc": {
+        "n_finite": 9970,
+        "q16": 20.0,
+        "median": 27.937769609455685,
+        "q84": 62.936897617224474
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_finite": 9995,
+        "q16": 0.886857544447,
+        "median": 1.244729497333,
+        "q84": 1.840204959922
+      }
+    },
+    "factorial_A1B1C0": {
+      "merged": 8690,
+      "fraction": 0.869,
+      "merge_time_gyr": {
+        "n_finite": 8690,
+        "q16": 4.841049286171001,
+        "median": 6.5864084006559995,
+        "q84": 7.895437514441959
+      },
+      "first_pericentre_time_gyr": {
+        "n_finite": 9949,
+        "q16": 4.6161570753409995,
+        "median": 5.20185461572,
+        "q84": 6.095869599224719
+      },
+      "first_pericentre_distance_kpc": {
+        "n_finite": 9949,
+        "q16": 20.0,
+        "median": 28.678255125300364,
+        "q84": 59.53723062753781
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_finite": 9994,
+        "q16": 0.886857544447,
+        "median": 1.245707289554,
+        "q84": 1.841182752143
+      }
+    },
+    "factorial_A1B1C1": {
+      "merged": 9010,
+      "fraction": 0.901,
+      "merge_time_gyr": {
+        "n_finite": 9010,
+        "q16": 4.888961105,
+        "median": 6.382049826467,
+        "q84": 7.62830467966476
+      },
+      "first_pericentre_time_gyr": {
+        "n_finite": 9952,
+        "q16": 4.63473512754,
+        "median": 5.222388252361,
+        "q84": 6.19920268114
+      },
+      "first_pericentre_distance_kpc": {
+        "n_finite": 9952,
+        "q16": 20.0,
+        "median": 26.184876336808294,
+        "q84": 53.025025186273595
+      },
+      "lmc_mw_merge_time_gyr": {
+        "n_finite": 9995,
+        "q16": 0.886857544447,
+        "median": 1.245707289554,
+        "q84": 1.841182752143
+      },
+      "reproduces_stage1_exactly": {
+        "merge_time_MW-M31": true,
+        "first_pericentre_time": true,
+        "absorbed_time_M33": true
+      }
+    }
+  },
+  "E2_effects": {
+    "A": {
+      "percentage_points": 37.004999999999995,
+      "bootstrap_95ci_percentage_points": [
+        36.1423125,
+        37.830000000000005
+      ],
+      "material_screening_change": true
+    },
+    "B": {
+      "percentage_points": 0.24,
+      "bootstrap_95ci_percentage_points": [
+        -0.3250625,
+        0.7849999999999999
+      ],
+      "material_screening_change": false
+    },
+    "C": {
+      "percentage_points": 0.33999999999999997,
+      "bootstrap_95ci_percentage_points": [
+        0.055,
+        0.6450624999999997
+      ],
+      "material_screening_change": false
+    },
+    "AB": {
+      "percentage_points": 0.74,
+      "bootstrap_95ci_percentage_points": [
+        0.21493750000000003,
+        1.2775624999999997
+      ],
+      "material_screening_change": false
+    },
+    "AC": {
+      "percentage_points": 1.04,
+      "bootstrap_95ci_percentage_points": [
+        0.7775,
+        1.3025624999999996
+      ],
+      "material_screening_change": false
+    },
+    "BC": {
+      "percentage_points": 1.645,
+      "bootstrap_95ci_percentage_points": [
+        1.3975,
+        1.905
+      ],
+      "material_screening_change": false
+    },
+    "ABC": {
+      "percentage_points": 0.17500000000000002,
+      "bootstrap_95ci_percentage_points": [
+        -0.06006249999999999,
+        0.4175
+      ],
+      "material_screening_change": false
+    },
+    "shapley_A": {
+      "percentage_points": 37.063333333333325,
+      "bootstrap_95ci_percentage_points": [
+        36.188125000000014,
+        37.89508333333338
+      ],
+      "material_screening_change": true
+    },
+    "shapley_B": {
+      "percentage_points": 0.2983333333333306,
+      "bootstrap_95ci_percentage_points": [
+        -0.2651249999999995,
+        0.853416666666662
+      ],
+      "material_screening_change": false
+    },
+    "shapley_C": {
+      "percentage_points": 0.3983333333333328,
+      "bootstrap_95ci_percentage_points": [
+        0.09000000000000005,
+        0.7183750000000007
+      ],
+      "material_screening_change": false
+    },
+    "total_sawala_to_wu": {
+      "percentage_points": 37.76,
+      "bootstrap_95ci_percentage_points": [
+        36.6,
+        38.82
+      ],
+      "material_screening_change": true
+    },
+    "shapley_sum_check_pp": 37.75999999999999,
+    "method": "Paired bootstrap over draws, 2000 resamples, seed 20261229; factorial effects are mean(+1) minus mean(-1) on +/-1 coding; Shapley values average each factor's marginal change over all orders."
+  },
+  "E2_satellite_inclusion": {
+    "MW_M31": {
+      "fraction": 0.8061,
+      "paired_vs_four_body": {
+        "n_pairs": 10000,
+        "gains": 368,
+        "losses": 1317,
+        "discordant": 1685,
+        "delta_percentage_points": -9.49,
+        "delta_95ci_percentage_points": [
+          -10.676394992757713,
+          -8.296314269837977
+        ],
+        "interval_method": "Bonferroni: 97.5% Clopper-Pearson intervals for paired gain/loss events",
+        "material_screening_change": true
+      },
+      "merge_time_gyr": {
+        "n_pairs": 10000,
+        "n_common_finite": 7693,
+        "n_reference_only_finite": 1317,
+        "n_variant_only_finite": 368,
+        "median_delta": -0.828190011187,
+        "median_absolute_delta": 1.0657935208899998,
+        "p95_absolute_delta": 3.443979760806199
+      },
+      "cell": {
+        "merged": 8061,
+        "fraction": 0.8061,
+        "merge_time_gyr": {
+          "n_finite": 8061,
+          "q16": 3.7611755572986,
+          "median": 5.620349686308,
+          "q84": 6.922182249347399
+        },
+        "first_pericentre_time_gyr": {
+          "n_finite": 10000,
+          "q16": 3.73516628422,
+          "median": 4.014814859426,
+          "q84": 4.4675326577489995
+        },
+        "first_pericentre_distance_kpc": {
+          "n_finite": 10000,
+          "q16": 20.0,
+          "median": 36.20306585182619,
+          "q84": 93.85951771956933
+        },
+        "lmc_mw_merge_time_gyr": {
+          "n_finite": 0
+        }
+      }
+    },
+    "MW_M31_M33": {
+      "fraction": 0.8033,
+      "paired_vs_four_body": {
+        "n_pairs": 10000,
+        "gains": 359,
+        "losses": 1336,
+        "discordant": 1695,
+        "delta_percentage_points": -9.77,
+        "delta_95ci_percentage_points": [
+          -10.955903591833449,
+          -8.57658926062635
+        ],
+        "interval_method": "Bonferroni: 97.5% Clopper-Pearson intervals for paired gain/loss events",
+        "material_screening_change": true
+      },
+      "merge_time_gyr": {
+        "n_pairs": 10000,
+        "n_common_finite": 7674,
+        "n_reference_only_finite": 1336,
+        "n_variant_only_finite": 359,
+        "median_delta": -0.02884487051949991,
+        "median_absolute_delta": 0.7235662435399997,
+        "p95_absolute_delta": 2.806019226214747
+      },
+      "cell": {
+        "merged": 8033,
+        "fraction": 0.8033,
+        "merge_time_gyr": {
+          "n_finite": 8033,
+          "q16": 4.92341850286804,
+          "median": 6.3546716442790006,
+          "q84": 7.66870705423648
+        },
+        "first_pericentre_time_gyr": {
+          "n_finite": 9990,
+          "q16": 4.158550315913,
+          "median": 4.6674911669435,
+          "q84": 5.653594621822
+        },
+        "first_pericentre_distance_kpc": {
+          "n_finite": 9990,
+          "q16": 20.0,
+          "median": 45.84329286916372,
+          "q84": 115.72926985318138
+        },
+        "lmc_mw_merge_time_gyr": {
+          "n_finite": 0
+        }
+      }
+    },
+    "MW_M31_LMC": {
+      "fraction": 0.9008,
+      "paired_vs_four_body": {
+        "n_pairs": 10000,
+        "gains": 514,
+        "losses": 516,
+        "discordant": 1030,
+        "delta_percentage_points": -0.02,
+        "delta_95ci_percentage_points": [
+          -1.0209254788005704,
+          0.9809412256476038
+        ],
+        "interval_method": "Bonferroni: 97.5% Clopper-Pearson intervals for paired gain/loss events",
+        "material_screening_change": false
+      },
+      "merge_time_gyr": {
+        "n_pairs": 10000,
+        "n_common_finite": 8494,
+        "n_reference_only_finite": 516,
+        "n_variant_only_finite": 514,
+        "median_delta": -0.5338745526659996,
+        "median_absolute_delta": 0.8125453356509995,
+        "p95_absolute_delta": 3.032182566932049
+      },
+      "cell": {
+        "merged": 9008,
+        "fraction": 0.9008,
+        "merge_time_gyr": {
+          "n_finite": 9008,
+          "q16": 4.2934856424109995,
+          "median": 5.8550198193480005,
+          "q84": 7.0205481467799995
+        },
+        "first_pericentre_time_gyr": {
+          "n_finite": 10000,
+          "q16": 4.18283867468264,
+          "median": 4.587801100932,
+          "q84": 5.256610980096
+        },
+        "first_pericentre_distance_kpc": {
+          "n_finite": 10000,
+          "q16": 20.0,
+          "median": 28.500523103593217,
+          "q84": 65.78776245307988
+        },
+        "lmc_mw_merge_time_gyr": {
+          "n_finite": 9994,
+          "q16": 0.886857544447,
+          "median": 1.245707289554,
+          "q84": 1.841300087209519
+        }
+      }
+    }
+  },
+  "E2_sawala_numerical_gate": {
+    "comparison": {
+      "merger_fraction": {
+        "n_pairs": 1000,
+        "gains": 1,
+        "losses": 0,
+        "discordant": 1,
+        "delta_percentage_points": 0.1,
+        "delta_95ci_percentage_points": [
+          -0.4359860861576962,
+          0.636378505703161
+        ],
+        "interval_method": "Bonferroni: 97.5% Clopper-Pearson intervals for paired gain/loss events",
+        "material_screening_change": false
+      },
+      "common_merger_time_gyr": {
+        "n_pairs": 1000,
+        "n_common_finite": 525,
+        "n_reference_only_finite": 0,
+        "n_variant_only_finite": 1,
+        "median_delta": -0.0009777922209996959,
+        "median_absolute_delta": 0.0019555844419993917,
+        "p95_absolute_delta": 0.012173513151448734
+      },
+      "first_pericentre_time_gyr": {
+        "n_pairs": 1000,
+        "n_common_finite": 974,
+        "n_reference_only_finite": 0,
+        "n_variant_only_finite": 2,
+        "median_delta": -0.0004888961105011802,
+        "median_absolute_delta": 0.001466688331500876,
+        "p95_absolute_delta": 0.007333441657500828
+      },
+      "first_pericentre_distance_kpc": {
+        "n_pairs": 1000,
+        "n_common_finite": 974,
+        "n_reference_only_finite": 0,
+        "n_variant_only_finite": 2,
+        "median_delta": -0.05153776836023383,
+        "median_absolute_delta": 0.12488545883286406,
+        "p95_absolute_delta": 0.6598975828693396
+      },
+      "minimum_separation_kpc": {
+        "n_pairs": 1000,
+        "n_common_finite": 1000,
+        "n_reference_only_finite": 0,
+        "n_variant_only_finite": 0,
+        "median_delta": -0.08587461904180849,
+        "median_absolute_delta": 0.12440645549127005,
+        "p95_absolute_delta": 0.7503413278540477
+      }
+    },
+    "gate": {
+      "passed": true,
+      "checks": {
+        "fraction_interval_within_1pp": true,
+        "common_merger_time": true,
+        "common_pericentre_distance": true
+      }
+    }
+  },
+  "E6_sawala_final_paper_reproduction": {
+    "published_fraction": 0.54,
+    "published_samples": 50000,
+    "published_source": "Sawala et al. (2025), Nature Astronomy 9, 1206: 54% of 50,000 fiducial samples",
+    "fraction": 0.52404,
+    "merged": 26202,
+    "n": 50000,
+    "wilson_95ci_pp": [
+      51.96607767373331,
+      52.84155295995876
+    ],
+    "difference_pp": -1.5960000000000085,
+    "combined_standard_errors": 5.058023145656673,
+    "within_two_combined_se": false,
+    "note": "Published value is rounded to a whole percent; rounding adds up to +/-0.5 pp.",
+    "median_merge_time_gyr": {
+      "n_finite": 26202,
+      "q16": 6.325494324404359,
+      "median": 7.382820164660499,
+      "q84": 8.694528429132
+    },
+    "median_merge_time_code_units": 7.5504999999999995
+  },
+  "completed_utc": "2026-12-30T05:23:18.731688+00:00"
+}

@@ -26,9 +26,9 @@ def _slice_ics(ics, sl):
     return {k: (v[sl] if isinstance(v, np.ndarray) else v) for k, v in ics.items() if k != "observables"}
 
 
-def run_ensemble(config, galaxies, n, workers=1, clip_sigma=2.0, **kwargs):
+def run_ensemble(config, galaxies, n, workers=1, clip_sigma=2.0, solar_priors=None, **kwargs):
     started = time.time()
-    ics = build_initial_conditions(CONFIGS[config], galaxies, n, clip_sigma)
+    ics = build_initial_conditions(CONFIGS[config], galaxies, n, clip_sigma, solar_priors)
     bounds = np.linspace(0, n, max(1, workers) + 1, dtype=int)
     chunks = [(_slice_ics(ics, slice(a, b)), dict(kwargs, track_samples=max(0, min(b, 200) - a)))
               for a, b in zip(bounds[:-1], bounds[1:]) if b > a]
@@ -44,6 +44,8 @@ def run_ensemble(config, galaxies, n, workers=1, clip_sigma=2.0, **kwargs):
             result[key] = np.concatenate([p[key] for p in parts])
     result["observables"] = {f"{g}_{k}": v for (g, k), v in ics["observables"].items()}
     result["metadata"] = _metadata(config, galaxies, n, clip_sigma, workers, time.time() - started)
+    if solar_priors is not None:
+        result["metadata"]["solar_priors"] = solar_priors
     return result
 
 

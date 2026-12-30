@@ -7,8 +7,8 @@ authors:
     given-names: Prabhu
     orcid: "https://orcid.org/0009-0008-0069-693X"
     affiliation: "Prabhu's Deep Space Labs"
-version: 1.0.0
-date-released: "2026-12-23"
+version: 1.1.0
+date-released: "2026-12-30"
 license: GPL-3.0-or-later
 doi: "10.5281/zenodo.25578706"
 identifiers:
@@ -24,7 +24,8 @@ abstract: >-
   A parity-tested port of the public Sawala et al. (2025) semi-analytic Milky Way–Andromeda model;
   a forecast frozen before Gaia DR4 (git tag pre-dr4-forecast-v1, November 1, 2026); a preregistered
   robustness screening; and the first frozen-model update using the Gaia DR4 Andromeda proper motion
-  (December 20, 2026). Results are open for verification.
+  (December 20, 2026); and (v1.1.0) the completed Stage 3 stress tests and Stage 4 three-clock
+  consequences. Independent research, not specialist-reviewed. Results are open for verification.
 keywords:
   - Milky Way
   - Andromeda
